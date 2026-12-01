@@ -229,6 +229,9 @@ footer{padding:50px 0 30px;border-top:1px solid var(--line)}
 @media(max-width:760px){.px-g2{grid-template-columns:1fr}.px-4{grid-template-columns:1fr 1fr}.px-big{font-size:2.6rem}.px-stick{top:118px}}
 
 #pAuth .px-chips{display:grid;grid-template-columns:1fr 1fr}#pAuth .px-chip{padding:11px 8px;font-size:.95rem}.px-err:not(:empty){background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.35);border-radius:9px;padding:8px 12px}
+.px-tag.r{border-color:rgba(248,113,113,.45);color:#f87171;background:rgba(248,113,113,.08)}
+.px-done{opacity:.78}.px-ilabel{display:inline-flex;align-items:center;gap:6px;font-size:.88rem;color:var(--mute)}.px-ilabel input{width:90px}
+.px code{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.85em}
 </style>
 </head>
 <body>
@@ -439,6 +442,18 @@ footer{padding:50px 0 30px;border-top:1px solid var(--line)}
 </div>
 
 <script>
+/* ================= PHYSIMAX CONFIG ================= */
+const ADMIN_NAME="admin";
+const ADMIN_PASS="physimax2026"; /* ← অ্যাডমিন পাসওয়ার্ড বদলাতে শুধু এই লাইনটি বদলাও */
+/* LIVE_CONFIG: Admin Panel → "Generate Live Config" থেকে কপি করা কোড দিয়ে নিচের লাইনটি (const LIVE_CONFIG = ...;) বদলে দাও। */
+const LIVE_CONFIG={"notices":[],"books":[],"enroll":{"2":{"Offline":20,"Online":0},"3":{"Offline":9,"Online":0},"5":{"Offline":44,"Online":0}},"questions":[],"hideQ":[]};
+const CFG_KEY="physimax_cfg_work_v1";
+function cfgBase(o){return Object.assign({notices:[],books:[],enroll:{},questions:[],hideQ:[]},o)}
+function getCfg(){try{const w=JSON.parse(localStorage.getItem(CFG_KEY));if(w&&typeof w==="object")return cfgBase(w)}catch(e){}return cfgBase(JSON.parse(JSON.stringify(LIVE_CONFIG)))}
+function setCfg(c){try{localStorage.setItem(CFG_KEY,JSON.stringify(c))}catch(e){}}
+function resetCfg(){try{localStorage.removeItem(CFG_KEY)}catch(e){}}
+</script>
+<script>
 /* ====== সম্পাদনযোগ্য তথ্য: নিজের নম্বর দিন ====== */
 const PHONE_DISPLAY = "+880 1XXX-XXXXXX";
 const PHONE_INTL = "8801XXXXXXXXX";   // দেশের কোডসহ, + ছাড়া
@@ -458,9 +473,17 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 /* ===== enrollment counts (এই ব্রাউজারে সংরক্ষিত) ===== */
 const EK="physimax_enroll_v1";
 function getEnr(){try{const a=JSON.parse(localStorage.getItem(EK));return Array.isArray(a)?a:[]}catch(e){return []}}
-function addEnr(c,m,n,p){const a=getEnr();a.push({c:c,m:m,n:n,p:p,d:new Date().toISOString()});try{localStorage.setItem(EK,JSON.stringify(a))}catch(e){}}
-const ENR_BASE={2:20,3:9,5:44}; /* বর্তমান অফলাইন ব্যাচের শিক্ষার্থী: Class 7 = 20, Class 8 = 9, SSC = 44 */
-function enrHTML(id){const a=getEnr().filter(x=>x.c==id),off=a.filter(x=>x.m==="Offline").length+(ENR_BASE[id]||0),on=a.filter(x=>x.m==="Online").length;
+const SHEET_URL=""; /* Google Apps Script Web App URL এখানে বসাও (গাইড দেখো) */
+let REMOTE=null;
+function addEnr(c,m,n,p){const a=getEnr();a.push({c:c,m:m,n:n,p:p,d:new Date().toISOString()});try{localStorage.setItem(EK,JSON.stringify(a))}catch(e){}
+  if(SHEET_URL){const co=courses.find(x=>x.id==c);
+    try{fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({id:c,batch:co?co.title:"",mode:m,name:n,phone:p})}).catch(()=>{})}catch(e){}
+    if(REMOTE){const r=REMOTE[c]=REMOTE[c]||{Offline:0,Online:0};r[m]=(r[m]||0)+1}}}
+function loadRemote(){if(!SHEET_URL)return;fetch(SHEET_URL).then(r=>r.json()).then(j=>{if(j&&typeof j==="object"){REMOTE=j;refreshEnr()}}).catch(()=>{})}
+/* বেস সংখ্যা Admin Panel / LIVE_CONFIG থেকে আসে; নতুন এনরোলমেন্ট তার সাথে যোগ হয় */
+function enrHTML(id){const b=(getCfg().enroll||{})[id]||{};let off=b.Offline||0,on=b.Online||0;
+  if(REMOTE){const r=REMOTE[id]||{};off+=r.Offline||0;on+=r.Online||0}
+  else{const a=getEnr().filter(x=>x.c==id);off+=a.filter(x=>x.m==="Offline").length;on+=a.filter(x=>x.m==="Online").length}
   return `<span>🏫 Offline: <b>${off}</b></span><span>💻 Online: <b>${on}</b></span><span>মোট এনরোলড: <b>${off+on}</b> জন</span>`}
 function refreshEnr(){$$("[data-enr]").forEach(el=>el.innerHTML=enrHTML(el.dataset.enr));const m=$("#mEnr");if(m&&typeof cur!=="undefined"&&cur)m.innerHTML=enrHTML(cur.id)}
 window.refreshEnr=refreshEnr;
@@ -589,6 +612,7 @@ io.observe($("#stats"));
 $$("[data-n]").forEach(el=>el.textContent=bn(el.dataset.n)+el.dataset.s);
 
 $("#yr").textContent=new Date().getFullYear();
+loadRemote();
 </script>
 <div class="px" id="portal" role="dialog" aria-modal="true" aria-label="PHYSIMAX Student Portal">
   <div class="px-top">
@@ -660,19 +684,19 @@ const DEF=()=>[
  Qd('রসায়ন','মিথেনের সংকেত কোনটি?',['CH₄','C₂H₆','C₂H₄','CO₂'],0),
  Qd('উচ্চতর গণিত','d/dx (sin x) = ?',['cos x','−cos x','−sin x','tan x'],0),
  Qd('উচ্চতর গণিত','∫ x dx = ?',['x²+c','x²/2+c','2x+c','1+c'],1),
- Qd('উচ্চতর গণিত','i² = ?',['1','−1','i','0'],1)];
+ Qd('উচ্চতর গণিত','i² = ?',['1','−1','i','0'],1)].map((q,i)=>(q.id='d'+(i+1),q));
 const INSTR=['নিয়মিত সেলফ-অ্যাসেসমেন্ট করো: প্রতি সপ্তাহে অগ্রগতি যাচাই করে দুর্বল অধ্যায় চিহ্নিত করো।','শর্টকাটের আগে কনসেপ্ট ক্লিয়ার করো।','প্রতিদিন নির্দিষ্ট সময়ে ছোট ও বাস্তবসম্মত প্ল্যান ধরে পড়ো।','দাগানো বই বারবার রিভিশন দাও এবং সময় ধরে পরীক্ষার অনুশীলন করো।'];
-const TABS=[['dash','ওভারভিউ'],['syl','HSC সিলেবাস'],['plan','প্ল্যান ও টাইমার'],['book','দাগানো বই'],['exam','পরীক্ষা'],['bak','ব্যাকআপ']];
+const TABS=[['dash','ওভারভিউ'],['syl','HSC সিলেবাস'],['plan','প্ল্যান ও টাইমার'],['tgt','🎯 টার্গেট প্ল্যানার'],['book','দাগানো বই'],['exam','পরীক্ষা'],['bak','ব্যাকআপ']];
 
 /* ===== storage ===== */
 function load(){try{const r=JSON.parse(localStorage.getItem(PK));if(r&&r.users&&typeof r.users==='object')return r}catch(e){}return{users:{},session:null}}
 function storageOK(){try{localStorage.setItem('__px','1');localStorage.removeItem('__px');return true}catch(e){return false}}
 function save(){try{localStorage.setItem(PK,JSON.stringify(DB))}catch(e){toast('সেভ করা যায়নি (ব্রাউজার স্টোরেজ বন্ধ?)')}}
-const newData=()=>({group:'Science',prog:{},plan:[],books:[],hist:[],qs:[]});
+const newData=()=>({group:'Science',prog:{},plan:[],books:[],hist:[],qs:[],targets:[]});
 let DB=load(),tab='dash',selS=0,selP=0,bf='all',mode='in';
 let TM={run:false,left:3600,end:0},EX={mode:'setup'};
 const U=()=>DB.users[DB.session];
-const D=()=>U().data;
+const D=()=>{const d=U().data;if(!d.targets)d.targets=[];return d};
 async function hash(pw,salt){
   const s=salt+':'+pw;
   try{if(window.crypto&&window.crypto.subtle&&window.TextEncoder){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')}}catch(err){}
@@ -684,9 +708,9 @@ const G=()=>SYL[D().group];
 const key=(si,pi)=>D().group+'|'+si+'|'+pi;
 function cnt(k,n){const o=D().prog[k]||{};let d=0;for(let i=0;i<n;i++)if(o[i])d++;return d}
 function totals(){let t=0,d=0;G().forEach((s,si)=>s.p.forEach((p,pi)=>{t+=p[1].length;d+=cnt(key(si,pi),p[1].length)}));return{t:t,d:d}}
-const todayPlan=()=>D().plan.filter(p=>p.date===today());
+const todayPlan=()=>D().plan.filter(p=>p.date===today()).concat(D().targets.filter(t=>t.date===today()).map(t=>({id:t.id,t:t.topic,s:t.s,done:t.done})));
 function rating(){const a=totals(),pl=todayPlan(),pr=pl.length?pl.filter(x=>x.done).length/pl.length:0,h=D().hist[0],ex=h?h.acc/100:0;return Math.round((a.d/a.t*6+pr*2.5+ex*1.5)*10)/10}
-const bank=()=>DEF().concat(D().qs);
+const bank=()=>{const c=getCfg();return DEF().filter(q=>c.hideQ.indexOf(q.id)<0).concat(c.questions,D().qs)};
 const bar=p=>`<div class="px-bar2"><i style="width:${p}%"></i></div>`;
 const subjOpts=sel=>G().map(s=>`<option ${s.n===sel?'selected':''}>${esc(s.n)}</option>`).join('');
 
@@ -698,7 +722,7 @@ dash(){
    :`<div class="px-c px-adv"><h3>🚀 PHYSIMAX নির্দেশনা: গতি বাড়াও</h3><p>তোমার রেটিং ৭ বা তার বেশি—দ্রুত সিলেবাস শেষ করো এবং নিয়মিত রিভিশন ও মডেল টেস্ট শুরু করো। “পরীক্ষা” ট্যাবে সময় ধরে অনুশীলন করো।</p></div>`;
   const low=[];G().forEach((s,si)=>s.p.forEach((p,pi)=>{const d=cnt(key(si,pi),p[1].length);if(d<p[1].length)low.push({n:s.n+' ('+p[0]+')',r:p[1].length-d,pc:Math.round(d/p[1].length*100)})}));
   low.sort((x,y)=>x.pc-y.pc);
-  return`<div class="px-4"><div class="px-c"><b>${pct}%</b><span class="px-mu">সিলেবাস অগ্রগতি</span></div><div class="px-c"><b>${a.d}</b><span class="px-mu">শেষ অধ্যায়</span></div><div class="px-c"><b>${a.t-a.d}</b><span class="px-mu">বাকি অধ্যায়</span></div><div class="px-c"><b>${pl.filter(x=>x.done).length}/${pl.length}</b><span class="px-mu">আজকের প্ল্যান</span></div></div>
+  return`${noticeCard()}<div class="px-4"><div class="px-c"><b>${pct}%</b><span class="px-mu">সিলেবাস অগ্রগতি</span></div><div class="px-c"><b>${a.d}</b><span class="px-mu">শেষ অধ্যায়</span></div><div class="px-c"><b>${a.t-a.d}</b><span class="px-mu">বাকি অধ্যায়</span></div><div class="px-c"><b>${pl.filter(x=>x.done).length}/${pl.length}</b><span class="px-mu">আজকের প্ল্যান</span></div></div>
   <div class="px-g2"><div class="px-c"><h2>স্টাডি রেটিং</h2><div class="px-big">${r}<span class="px-mu"> / 10</span></div>${bar(r*10)}<p class="px-mu">সিলেবাস ৬০% + আজকের প্ল্যান ২৫% + সর্বশেষ পরীক্ষা ১৫% থেকে হিসাব হয়।</p></div>${adv}</div>
   <div class="px-g2"><div class="px-c"><h2>এরপর কী করবে</h2><ul class="px-ul">${low.slice(0,4).map(x=>`<li><span><b>${esc(x.n)}</b>: ${x.r}টি অধ্যায় বাকি (${x.pc}%)</span></li>`).join('')||'<li><span>সব অধ্যায় শেষ! এবার রিভিশন ও মডেল টেস্ট।</span></li>'}${todayPlan().filter(x=>!x.done).slice(0,3).map(x=>`<li><span>আজকের বাকি: ${esc(x.t)}</span></li>`).join('')}</ul></div>
   <div class="px-c" style="border-color:rgba(0,229,255,.3)"><h2>PHYSIMAX অফিসিয়াল নির্দেশনা</h2><ul class="px-ul">${INSTR.map(x=>`<li><span>${x}</span></li>`).join('')}</ul></div></div>`;
@@ -714,7 +738,7 @@ syl(){
   <div class="px-c"><h2>${g} — সব বিষয়</h2>${L.map((x,si)=>x.p.map((pp,pi)=>{const dd=cnt(key(si,pi),pp[1].length),q=Math.round(dd/pp[1].length*100);return`<div style="margin-bottom:10px"><div class="px-row" style="flex-wrap:nowrap"><span>${esc(x.n)} <span class="px-mu">${pp[0]}</span></span><b style="flex:0 0 auto;margin-left:auto">${dd}/${pp[1].length}</b></div>${bar(q)}</div>`}).join('')).join('')}</div></div>`;
 },
 plan(){
-  const pl=todayPlan();
+  const pl=D().plan.filter(p=>p.date===today());
   return`<div class="px-g2"><div class="px-c"><h2>আজকের পড়ার টপিক</h2>
    <form data-f="plan" class="px-fm"><div class="px-row"><input name="t" required placeholder="আজ কোন টপিক পড়বে?"><select name="sj" style="flex:0 1 170px">${subjOpts()}</select><button class="btn primary" type="submit">যোগ</button></div></form>
    <div style="margin-top:10px">${pl.map(x=>`<div class="px-li ${x.done?'dn':''}"><input type="checkbox" data-c="ptog" data-id="${x.id}" ${x.done?'checked':''} aria-label="সম্পন্ন"><span class="t">${esc(x.t)} <span class="px-tag">${esc(x.s)}</span></span><button class="btn sm" type="button" data-a="dplan" data-id="${x.id}">×</button></div>`).join('')||'<p class="px-mu">আজকের জন্য কোনো টপিক নেই।</p>'}</div></div>
@@ -723,7 +747,7 @@ plan(){
 },
 book(){
   const L=D().books.filter(b=>bf==='all'||b.s===bf);
-  return`<div class="px-c"><h2>দাগানো বই যোগ করো</h2><form data-f="bk" class="px-fm"><div class="px-row"><select name="sj">${subjOpts()}</select><input name="ch" required placeholder="অধ্যায় / টপিক"></div>
+  return`${adminBooks()}<div class="px-c"><h2>দাগানো বই যোগ করো</h2><form data-f="bk" class="px-fm"><div class="px-row"><select name="sj">${subjOpts()}</select><input name="ch" required placeholder="অধ্যায় / টপিক"></div>
    <input name="ti" required placeholder="বইয়ের নাম / সংস্করণ"><textarea name="nt" placeholder="দাগানো অংশের নোট" style="min-height:90px;font-family:inherit"></textarea><input name="ln" type="url" placeholder="Drive / PDF লিংক (https://...)"><button class="btn primary" type="submit">সংরক্ষণ করো</button></form></div>
    <div class="px-chips">${['all',...G().map(s=>s.n)].map(x=>`<button type="button" class="px-chip ${bf===x?'on':''}" data-a="bf" data-v="${esc(x)}">${x==='all'?'সব':esc(x)}</button>`).join('')}</div>
    <div class="px-g3">${L.map(b=>`<div class="px-c"><span class="px-tag">${esc(b.s)}</span><h3 style="margin-top:8px">${esc(b.ti)}</h3><p class="px-mu">অধ্যায়: ${esc(b.ch)}</p><p style="margin:8px 0;white-space:pre-wrap">${esc(b.nt||'')}</p>
@@ -745,13 +769,97 @@ bak(){
   <div class="px-c"><h2>রিস্টোর করো</h2><p class="px-mu" style="margin-bottom:10px">আগের ব্যাকআপ JSON এখানে পেস্ট করো। বর্তমান ডেটা বদলে যাবে।</p><textarea id="bIn" placeholder="JSON পেস্ট করো"></textarea><button class="btn primary" type="button" data-a="brs" style="margin-top:10px">রিস্টোর করো</button></div></div>`;
 }};
 
+/* ===== Admin, Notices, Target Planner ===== */
+const isAdmin=()=>DB.session==='admin'&&!!U()&&U().admin===true;
+const tomorrow=()=>{const d=new Date();d.setDate(d.getDate()+1);return d.toLocaleDateString('en-CA')};
+const fd=d=>{try{return new Date(d+'T00:00:00').toLocaleDateString('bn-BD',{weekday:'short',day:'numeric',month:'short'})}catch(e){return d}};
+let TG=null,AS='notice',GEN='';
+function ed(fn){const c=getCfg();fn(c);setCfg(c);if(window.refreshEnr)window.refreshEnr()}
+function noticeCard(){
+  const n=getCfg().notices;if(!n.length)return'';
+  return`<div class="px-c" style="border-color:rgba(251,191,36,.4)"><h2>📢 নোটিশ</h2>${n.map(x=>`<div class="px-li" style="align-items:flex-start"><span class="t">${esc(x.t)}<br><span class="px-mu">${esc(x.d)}</span></span></div>`).join('')}</div>`;
+}
+function adminBooks(){
+  const b=getCfg().books;if(!b.length)return'';
+  return`<div class="px-c" style="border-color:rgba(0,229,255,.3)"><h2>PHYSIMAX-এর দাগানো বই</h2><div class="px-g3">${b.map(x=>`<div class="px-c" style="background:var(--bg)"><span class="px-tag">${esc(x.s)}</span><h3 style="margin-top:8px">${esc(x.ti||x.ch)}</h3><p class="px-mu">অধ্যায়: ${esc(x.ch)}</p><a class="btn sm" style="margin-top:8px" href="${esc(x.ln)}" target="_blank" rel="noopener noreferrer">📄 Drive/PDF খোলো</a></div>`).join('')}</div></div>`;
+}
+V.tgt=function(){
+  if(!TG)TG={g:D().group,si:0,ci:'0|0',date:today(),t:''};
+  const L=SYL[TG.g];if(TG.si>=L.length)TG.si=0;const sub=L[TG.si];
+  const opts=[];sub.p.forEach((p,pi)=>p[1].forEach((c,ci)=>opts.push([pi+'|'+ci,(sub.p.length>1?p[0]+' – ':'')+c])));
+  if(!opts.some(o=>o[0]===TG.ci))TG.ci=opts[0][0];
+  const td=today(),tm=tomorrow(),list=D().targets.slice().sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+  const tdl=list.filter(t=>t.date===td);
+  return`<div class="px-c"><h2>🎯 Advance Topic Target Planner</h2><p class="px-mu" style="margin-bottom:12px">আগের দিন রাতেই পরদিনের টার্গেট সেট করে রাখো।</p>
+  <form data-f="tgt" class="px-fm"><div class="px-row">
+   <div><label class="px-l">গ্রুপ</label><select data-c="tgf" data-k="g">${Object.keys(SYL).map(g=>`<option ${g===TG.g?'selected':''}>${g}</option>`).join('')}</select></div>
+   <div><label class="px-l">বিষয়</label><select data-c="tgf" data-k="si">${L.map((s,i)=>`<option value="${i}" ${i===TG.si?'selected':''}>${esc(s.n)}</option>`).join('')}</select></div>
+   <div><label class="px-l">অধ্যায়</label><select data-c="tgf" data-k="ci">${opts.map(o=>`<option value="${o[0]}" ${o[0]===TG.ci?'selected':''}>${esc(o[1])}</option>`).join('')}</select></div></div>
+   <div><label class="px-l">Target Topic</label><input name="tp" data-tt="1" value="${esc(TG.t)}" maxlength="120" placeholder="যেমন: জৈব রসায়ন - নামকরণ"></div>
+   <div class="px-row"><div><label class="px-l">তারিখ (Date)</label><input type="date" name="dt" min="${td}" value="${TG.date}" data-c="tgf" data-k="date"></div>
+    <button class="btn" type="button" data-a="tgdate" data-v="today">আজ</button><button class="btn" type="button" data-a="tgdate" data-v="tom">আগামীকাল</button><button class="btn primary" type="submit">টার্গেট সেট করো</button></div></form></div>
+  <div class="px-row" style="margin-bottom:14px"><span class="px-tag">আজ: ${tdl.filter(t=>t.done).length}/${tdl.length} সম্পন্ন</span><span class="px-tag a">আগামীকাল: ${list.filter(t=>t.date===tm).length}টি টার্গেট</span></div>
+  <div class="px-g3">${list.map(t=>{const b=t.date===td?['আজকের প্ল্যান','']:t.date===tm?['আগামীকালের প্ল্যান','a']:t.date<td?['আগের দিনের'+(t.done?'':' (বাকি)'),t.done?'e':'r']:['আসন্ন প্ল্যান',''];
+   return`<div class="px-c ${t.done?'px-done':''}"><div class="px-row" style="flex-wrap:nowrap"><span class="px-tag ${b[1]}">${b[0]}</span><span class="px-mu" style="margin-left:auto;flex:0 0 auto">${fd(t.date)}</span></div>
+   <div style="display:flex;gap:10px;margin:12px 0"><input type="checkbox" data-c="ttick" data-id="${t.id}" ${t.done?'checked':''} aria-label="পড়া শেষ"><div><h3 style="margin:0;${t.done?'text-decoration:line-through;color:var(--mute)':''}">${esc(t.topic)}</h3><p class="px-mu">${esc(t.g)} · ${esc(t.s)}<br>${esc(t.ch)}</p></div></div>
+   <div class="px-row"><span class="px-tag ${t.done?'e':'a'}">${t.done?'✓ সম্পন্ন':'বাকি'}</span><button class="btn sm" type="button" data-a="trm" data-id="${t.id}">Remove</button></div></div>`}).join('')||'<p class="px-mu">এখনো কোনো টার্গেট সেট করোনি।</p>'}</div>`;
+};
+V.adm=function(){
+  const c=getCfg(),cs=typeof courses!=='undefined'?courses:[],en=getEnr();
+  const SUB=[['notice','📢 নোটিশ'],['book','📚 দাগানো বই'],['enr','🎓 কোর্স ও এনরোল'],['q','📝 প্রশ্ন'],['gen','⚙ Live Config']];
+  let h=`<div class="px-chips">${SUB.map(x=>`<button type="button" class="px-chip ${AS===x[0]?'on':''}" data-a="asub" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>`;
+  if(AS==='notice')h+=`<div class="px-g2"><div class="px-c"><h2>নতুন নোটিশ</h2><form data-f="nadd" class="px-fm"><textarea name="nt" required maxlength="400" placeholder="নোটিশের লেখা" style="min-height:100px;font-family:inherit"></textarea><button class="btn primary" type="submit">নোটিশ প্রকাশ করো</button></form></div>
+   <div class="px-c"><h2>চলমান নোটিশ (${c.notices.length})</h2>${c.notices.map(n=>`<div class="px-li"><span class="t">${esc(n.t)}<br><span class="px-mu">${esc(n.d)}</span></span><button class="btn sm" type="button" data-a="ndel" data-id="${n.id}">ডিলিট</button></div>`).join('')||'<p class="px-mu">কোনো নোটিশ নেই।</p>'}</div></div>`;
+  else if(AS==='book'){const names=[...new Set([].concat(...Object.values(SYL)).map(s=>s.n))];
+   h+=`<div class="px-g2"><div class="px-c"><h2>দাগানো বই যোগ করো</h2><form data-f="badd" class="px-fm"><input name="sj" list="adl" required placeholder="বিষয়"><datalist id="adl">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist><input name="ch" required placeholder="অধ্যায়"><input name="ti" placeholder="বইয়ের নাম (ঐচ্ছিক)"><input name="ln" type="url" required placeholder="Drive লিংক (https://...)"><button class="btn primary" type="submit">যোগ করো</button></form></div>
+   <div class="px-c"><h2>যোগ করা বই (${c.books.length})</h2>${c.books.map(b=>`<div class="px-li"><span class="t"><span class="px-tag">${esc(b.s)}</span>${esc(b.ch)}<br><span class="px-mu">${esc(b.ln)}</span></span><button class="btn sm" type="button" data-a="bdel" data-id="${b.id}">ডিলিট</button></div>`).join('')||'<p class="px-mu">কোনো বই নেই।</p>'}</div></div>`}
+  else if(AS==='enr')h+=`<div class="px-c"><h2>কোর্স ও এনরোল সংখ্যা</h2><p class="px-mu" style="margin-bottom:10px">এখানকার সংখ্যার সাথে নতুন এনরোলমেন্ট যোগ হয়ে সাইটে মোট দেখায়।</p>${cs.map(x=>{const b=(c.enroll||{})[x.id]||{};return`<div class="px-li" style="flex-wrap:wrap"><span class="t"><b>${esc(x.title)}</b></span><label class="px-ilabel">Offline <input type="number" min="0" value="${b.Offline||0}" data-c="aen" data-id="${x.id}" data-m="Offline"></label><label class="px-ilabel">Online <input type="number" min="0" value="${b.Online||0}" data-c="aen" data-id="${x.id}" data-m="Online"></label></div>`}).join('')}</div>
+   <div class="px-c"><h2>এনরোল করা শিক্ষার্থী (এই ডিভাইসে: ${en.length})</h2><p class="px-mu" style="margin-bottom:10px">অন্য ডিভাইসের এনরোলমেন্ট Google Sheet-এ জমা হয় (SHEET_URL বসালে)।</p>${en.map((e,i)=>{const co=cs.find(x=>x.id==e.c);return`<div class="px-li"><span class="t"><b>${esc(e.n)}</b> · ${esc(e.p)}<br><span class="px-mu">${esc(co?co.title:e.c)} · ${esc(e.m)} · ${esc(new Date(e.d).toLocaleDateString('en-GB'))}</span></span><button class="btn sm" type="button" data-a="edel" data-i="${i}">ডিলিট</button></div>`}).join('')||'<p class="px-mu">এই ডিভাইসে কোনো এনরোলমেন্ট নেই।</p>'}</div>`;
+  else if(AS==='q'){const all=DEF().filter(q=>c.hideQ.indexOf(q.id)<0).concat(c.questions);
+   h+=`<div class="px-g2"><div class="px-c"><h2>নতুন MCQ</h2><form data-f="qadm" class="px-fm"><input name="set" list="pdl2" required placeholder="সেট / বিষয়"><datalist id="pdl2">${[...new Set(all.map(q=>q.s))].map(s=>`<option value="${esc(s)}">`).join('')}</datalist><input name="q" required placeholder="প্রশ্ন"><div class="px-row">${[0,1,2,3].map(i=>`<input name="o${i}" required placeholder="অপশন ${'ABCD'[i]}">`).join('')}</div><select name="a"><option value="0">সঠিক: A</option><option value="1">সঠিক: B</option><option value="2">সঠিক: C</option><option value="3">সঠিক: D</option></select><button class="btn primary" type="submit">প্রশ্ন যোগ করো</button></form></div>
+   <div class="px-c"><h2>সব প্রশ্ন (${all.length})</h2>${all.map(q=>`<div class="px-li"><span class="t"><span class="px-tag">${esc(q.s)}</span>${esc(q.q)}</span><button class="btn sm" type="button" data-a="qdel" data-id="${q.id}">ডিলিট</button></div>`).join('')}</div></div>`}
+  else h+=`<div class="px-c"><h2>Generate Live Config</h2><p class="px-mu" style="margin-bottom:12px">Admin Panel-এ যা যোগ বা বাদ দিয়েছ তা সব শিক্ষার্থীর ডিভাইসে লাইভ করতে: ১) “Generate” চাপো ২) “কপি করো” চাপো ৩) <code>index.html</code>-এ <code>const LIVE_CONFIG = ...;</code> অংশটি এই কোড দিয়ে বদলাও ৪) ফাইলটি আবার আপলোড করো।</p>
+   <div class="px-row" style="margin-bottom:10px"><button class="btn primary" type="button" data-a="gen">Generate Live Config</button><button class="btn" type="button" data-a="gcp">কপি করো</button><button class="btn" type="button" data-a="greset">লাইভ কনফিগে ফিরো</button></div>
+   <textarea id="gOut" readonly placeholder="এখানে কোড তৈরি হবে" style="min-height:220px">${esc(GEN)}</textarea></div>`;
+  return h;
+};
+const AC={
+  tgdate(b,id,v){TG.date=v==='tom'?tomorrow():today()},
+  trm(b,id){D().targets=D().targets.filter(t=>t.id!==id)},
+  asub(b,id,v){AS=v},
+  ndel(b,id){ed(c=>{c.notices=c.notices.filter(n=>n.id!==id)})},
+  bdel(b,id){ed(c=>{c.books=c.books.filter(n=>n.id!==id)})},
+  qdel(b,id){ed(c=>{if(/^d\d+$/.test(id)){if(c.hideQ.indexOf(id)<0)c.hideQ.push(id)}else c.questions=c.questions.filter(q=>q.id!==id)})},
+  edel(b){const a=getEnr();a.splice(+b.dataset.i,1);try{localStorage.setItem(EK,JSON.stringify(a))}catch(e){}if(window.refreshEnr)window.refreshEnr()},
+  gen(){GEN='const LIVE_CONFIG = '+JSON.stringify(getCfg(),null,1).replace(/</g,'\\u003c')+';';toast('Live Config তৈরি হয়েছে')},
+  gcp(){if(!GEN)AC.gen();const t=$('#gOut');if(t){t.value=GEN;t.select()}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(GEN).then(()=>toast('কপি হয়েছে'),()=>{try{document.execCommand('copy')}catch(e){}toast('কপি হয়েছে')});else{try{document.execCommand('copy')}catch(e){}toast('কপি হয়েছে')}},
+  greset(){if(confirm('Admin Panel-এর সব অসংরক্ষিত পরিবর্তন মুছে LIVE_CONFIG-এ ফিরবে। নিশ্চিত?')){resetCfg();GEN='';if(window.refreshEnr)window.refreshEnr();toast('লাইভ কনফিগে ফেরা হয়েছে')}}
+};
+const FS={
+  tgt(x){const t=x.tp.value.trim();if(!t){toast('টপিকের নাম লেখো');return false}
+    const sub=SYL[TG.g][TG.si],pc=TG.ci.split('|').map(Number);
+    D().targets.push({id:uid(),date:x.dt.value||TG.date||today(),g:TG.g,s:sub.n,ch:(sub.p.length>1?sub.p[pc[0]][0]+' – ':'')+sub.p[pc[0]][1][pc[1]],topic:t,done:false});
+    TG.t='';TG.date=x.dt.value||TG.date;toast('টার্গেট সেট হয়েছে ✓')},
+  nadd(x){const t=x.nt.value.trim();if(!t)return false;ed(c=>{c.notices.unshift({id:uid(),t:t,d:today()})});toast('নোটিশ প্রকাশিত')},
+  badd(x){const ln=x.ln.value.trim();if(!/^https?:\/\//i.test(ln)){toast('লিংক http:// বা https:// দিয়ে শুরু হতে হবে');return false}
+    ed(c=>{c.books.unshift({id:uid(),s:x.sj.value.trim(),ch:x.ch.value.trim(),ti:x.ti.value.trim(),ln:ln})});toast('বই যোগ হয়েছে')},
+  qadm(x){ed(c=>{c.questions.push(Qd(x.set.value.trim(),x.q.value.trim(),[0,1,2,3].map(i=>x['o'+i].value.trim()),+x.a.value))});toast('প্রশ্ন যোগ হয়েছে')}
+};
+const CH={
+  tgf(el){const k=el.dataset.k;if(k==='si'){TG.si=+el.value;TG.ci=''}else{TG[k]=el.value;if(k==='g'){TG.si=0;TG.ci=''}}},
+  ttick(el){const t=D().targets.find(x=>x.id===el.dataset.id);if(t)t.done=el.checked},
+  aen(el){ed(c=>{const id=el.dataset.id;c.enroll=c.enroll||{};c.enroll[id]=c.enroll[id]||{Offline:0,Online:0};c.enroll[id][el.dataset.m]=Math.max(0,parseInt(el.value)||0)})}
+};
+
 /* ===== render ===== */
 function show(){
   const on=!!(DB.session&&U());
   $('#pAuth').classList.toggle('hide',on);$('#pMain').classList.toggle('hide',!on);$('#pNav').classList.toggle('hide',!on);$('#pOut').classList.toggle('hide',!on);
-  $('#pUser').textContent=on?'👤 '+U().name:'';
+  $('#pUser').textContent=on?(isAdmin()?'🛡 ':'👤 ')+U().name:'';
   if(!on)return;
-  $('#pNav').innerHTML=TABS.map(t=>`<button type="button" class="px-tab ${t[0]===tab?'on':''}" data-a="tab" data-v="${t[0]}">${t[1]}</button>`).join('');
+  if(tab==='adm'&&!isAdmin())tab='dash';
+  $('#pNav').innerHTML=(isAdmin()?TABS.concat([['adm','🛡 Admin Panel']]):TABS).map(t=>`<button type="button" class="px-tab ${t[0]===tab?'on':''}" data-a="tab" data-v="${t[0]}">${t[1]}</button>`).join('');
   $('#pMain').innerHTML=V[tab]();
 }
 function setMode(m){mode=m;document.querySelectorAll('#pAuth [data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('#aT').textContent=m==='in'?'লগইন করো':'নতুন অ্যাকাউন্ট খোলো';$('#aB').textContent=m==='in'?'লগইন':'অ্যাকাউন্ট খোলো';$('#aE').textContent='';$('#aP').autocomplete=m==='in'?'current-password':'new-password'}
@@ -782,7 +890,7 @@ function restore(txt){
   let o;try{o=JSON.parse(txt)}catch(e){toast('JSON সঠিক নয়');return}
   if(!o||!o.db||typeof o.db.users!=='object'){toast('এটি PHYSIMAX ব্যাকআপ নয়');return}
   if(!confirm('বর্তমান ডেটা বদলে ব্যাকআপ রিস্টোর হবে। নিশ্চিত?'))return;
-  DB={users:o.db.users,session:o.db.session&&o.db.users[o.db.session]?o.db.session:null};save();
+  DB={users:o.db.users,session:o.db.session&&o.db.session!=='admin'&&o.db.users[o.db.session]?o.db.session:null};save();
   try{localStorage.setItem(EK,JSON.stringify(Array.isArray(o.enroll)?o.enroll:[]))}catch(e){}
   if(window.refreshEnr)window.refreshEnr();TM={run:false,left:3600,end:0};EX={mode:'setup'};show();toast('রিস্টোর সম্পন্ন');
 }
@@ -793,7 +901,7 @@ document.addEventListener('click',function(e){
   if(!e.target.closest('#portal'))return;
   const m=e.target.closest('[data-m]');if(m){setMode(m.dataset.m);return}
   if(e.target.closest('#pClose')){closeP();return}
-  if(e.target.closest('#pOut')){DB.session=null;save();TM={run:false,left:3600,end:0};EX={mode:'setup'};show();toast('লগআউট হয়েছে');return}
+  if(e.target.closest('#pOut')){DB.session=null;save();TM={run:false,left:3600,end:0};EX={mode:'setup'};TG=null;show();toast('লগআউট হয়েছে');return}
   const b=e.target.closest('[data-a]');if(!b)return;
   const a=b.dataset.a,id=b.dataset.id,v=b.dataset.v;
   if(a==='tab')tab=v;
@@ -806,6 +914,7 @@ document.addEventListener('click',function(e){
   else if(a==='esub'){if(!confirm('পরীক্ষা জমা দেবে?'))return;finishExam(false);return}
   else if(a==='eagain'){startExam(EX.set,EX.dur);return}
   else if(a==='eback')EX={mode:'setup'};
+  else if(AC[a]){AC[a](b,id,v)}
   else if(a==='bmk'){$('#bOut').value=makeBackup();toast('ব্যাকআপ তৈরি হয়েছে');return}
   else if(a==='bcp'){const o=$('#bOut');if(!o.value)o.value=makeBackup();o.select();
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(o.value).then(()=>toast('কপি হয়েছে'),()=>{document.execCommand('copy');toast('কপি হয়েছে')});else{document.execCommand('copy');toast('কপি হয়েছে')}return}
@@ -818,6 +927,12 @@ document.addEventListener('submit',async function(e){
     e.preventDefault();const nm=$('#aN').value.trim(),pw=$('#aP').value,k=nm.toLowerCase(),er=$('#aE');er.textContent='';
     if(nm.length<2){er.textContent='নাম কমপক্ষে ২ অক্ষরের হতে হবে।';return}
     if(pw.length<4){er.textContent='পাসওয়ার্ড কমপক্ষে ৪ অক্ষরের হতে হবে।';return}
+    if(k===ADMIN_NAME.toLowerCase()){
+      if(mode==='up'){er.textContent='এই নাম ব্যবহার করা যাবে না। অন্য নাম দাও।';return}
+      if(pw!==ADMIN_PASS){er.textContent='পাসওয়ার্ড ভুল হয়েছে।';return}
+      if(!DB.users[k]||!DB.users[k].admin)DB.users[k]={name:'Admin',admin:true,salt:'',hash:'',data:newData()};
+      DB.session=k;save();f.reset();tab='dash';TG=null;toast('Admin হিসেবে ঢুকেছ');show();return;
+    }
     try{
       if(mode==='up'){
         if(!storageOK()){er.textContent='এই ব্রাউজারে ডেটা সেভ হচ্ছে না। ফাইলটি সরাসরি Chrome/Safari-তে খোলো (প্রিভিউ বা অ্যাপের ভেতরে নয়)।';return}
@@ -830,12 +945,13 @@ document.addEventListener('submit',async function(e){
         DB.session=k;save();toast('স্বাগতম, '+u.name+'!');
       }
     }catch(err){er.textContent='সমস্যা হয়েছে: '+(err&&err.message?err.message:err);return}
-    f.reset();tab='dash';show();return;
+    f.reset();tab='dash';TG=null;show();return;
   }
   const k=f.dataset.f;if(!k||!f.closest('#portal'))return;e.preventDefault();const x=f.elements;
   if(k==='plan')D().plan.push({id:uid(),date:today(),t:x.t.value.trim(),s:x.sj.value,done:false});
   else if(k==='bk'){const ln=x.ln.value.trim();if(ln&&!/^https?:\/\//i.test(ln)){toast('লিংক http:// বা https:// দিয়ে শুরু হতে হবে');return}D().books.unshift({id:uid(),s:x.sj.value,ch:x.ch.value.trim(),ti:x.ti.value.trim(),nt:x.nt.value.trim(),ln:ln});toast('সংরক্ষিত হয়েছে')}
   else if(k==='qa'){D().qs.push(Qd(x.set.value.trim(),x.q.value.trim(),[0,1,2,3].map(i=>x['o'+i].value.trim()),+x.a.value));toast('প্রশ্ন যোগ হয়েছে')}
+  else if(FS[k]){if(FS[k](x)===false)return}
   else if(k==='est'){startExam(x.set.value,Math.max(1,parseInt(x.dur.value)||10));return}
   save();show();
 });
@@ -845,10 +961,12 @@ document.addEventListener('change',function(e){
   else if(c==='subj'){selS=+el.value;selP=0}
   else if(c==='chap'){const k=key(selS,selP);const o=D().prog[k]=D().prog[k]||{};if(el.checked)o[el.dataset.i]=true;else delete o[el.dataset.i]}
   else if(c==='ptog'){const p=D().plan.find(x=>x.id===el.dataset.id);if(p)p.done=el.checked}
+  else if(CH[c]){CH[c](el)}
   else if(c==='ans'){EX.ans[el.dataset.q]=+el.value;return}
   save();show();
 });
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('#portal').classList.contains('open')&&!e.target.closest('input,textarea,select'))closeP()});
+document.addEventListener('input',function(e){const t=e.target;if(t.dataset&&t.dataset.tt&&TG)TG.t=t.value});
 setMode('in');
 })();
 
