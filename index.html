@@ -239,7 +239,10 @@ footer{padding:50px 0 30px;border-top:1px solid var(--line)}
 .fc-card h3{font-size:1.15rem;margin-bottom:6px;font-family:var(--body);font-weight:600}.fc-card p{color:var(--mute);font-size:.95rem;margin-bottom:14px}
 .fc-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}.fc-tags span{font-size:.78rem;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:1px 10px}
 .fc-card .btn{width:100%}
-.fc-sheet{max-width:560px;max-height:90vh;overflow-y:auto}
+.fc-thumb{position:relative;display:block;width:calc(100% + 56px);margin:-28px -28px 18px;padding:0;border:0;background:#000;cursor:pointer;aspect-ratio:16/9;overflow:hidden}.fc-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.fc-thumb:hover img{transform:scale(1.04)}
+.fc-thumb i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(0,229,255,.92);box-shadow:0 0 28px rgba(0,229,255,.45)}.fc-thumb i::after{content:"";position:absolute;left:21px;top:16px;border-left:17px solid #001418;border-top:11px solid transparent;border-bottom:11px solid transparent}
+.fc-vid{position:relative;aspect-ratio:16/9;margin:14px 0;border-radius:12px;overflow:hidden;background:#000}.fc-vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.fc-sheet{max-width:700px;max-height:90vh;overflow-y:auto}
 .fc-sheet h4{font:600 1rem var(--body);color:var(--cyan);margin:18px 0 8px}
 .fc-sheet ul{list-style:none;display:grid;gap:7px}.fc-sheet li{padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);font-size:.97rem;word-break:break-word}
 .fc-q{font-weight:600;margin:14px 0 12px}.fc-opts{display:grid;gap:8px}
@@ -661,16 +664,20 @@ loadRemote();
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CAT={class:'ফ্রি ক্লাস',sheet:'ফ্রি নোট',quiz:'ফ্রি কুইজ',tips:'টিপস'};
-const BTN={text:'দেখো',quiz:'কুইজ দাও',link:'খোলো ↗',wa:'ফ্রি ক্লাস বুক করো'};
+const BTN={text:'দেখো',quiz:'কুইজ দাও',link:'খোলো ↗',wa:'ফ্রি ক্লাস বুক করো',video:'▶ ভিডিও দেখো'};
 
 /* ===== নতুন ফ্রি কনটেন্ট যোগ করতে নিচের তালিকায় একটি নতুন { ... } যোগ করো =====
    cat  : "class" | "sheet" | "quiz" | "tips"   (কোন ট্যাবে দেখাবে)
    kind : "text" → sections দেখায় | "quiz" → q থেকে কুইজ | "link" → link নতুন ট্যাবে খোলে | "wa" → WhatsApp মেসেজ
-   উদাহরণ (YouTube ফ্রি ক্লাস):
-   {cat:"class",kind:"link",title:"ফ্রি ক্লাস: বীজগণিত",desc:"...",tags:["Class 9","Math"],link:"https://youtube.com/..."},
+   উদাহরণ (YouTube ভিডিও, সাইটের ভেতরেই চলবে): ভিডিও লিংকের শেষ অংশই id, যেমন youtu.be/a7F5RbPAAPA → vid:"a7F5RbPAAPA"
+   {cat:"class",kind:"video",vid:"a7F5RbPAAPA",title:"ফ্রি ক্লাস: বীজগণিত",desc:"...",tags:["Class 9","Math"]},
    উদাহরণ (Drive/PDF নোট):
    {cat:"sheet",kind:"link",title:"অধ্যায় ১ নোট",desc:"...",tags:["SSC","Physics"],link:"https://drive.google.com/..."}, */
 const FREE=[
+ {cat:'class',kind:'video',vid:'a7F5RbPAAPA',title:'Matrix & Determinant Basic Class',desc:'Matrix ও Determinant-এর বেসিক ধারণা সহজ উদাহরণে, কনটেস্ট ও HSC প্রস্তুতির জন্য।',tags:['HSC','Math','Matrix']},
+ {cat:'class',kind:'video',vid:'EFTx75bAGCY',auto:1,title:'PhysiMax ফ্রি ক্লাস',desc:'PhysiMax-এর ফ্রি ক্লাস। ভিডিওটি সাইটেই দেখো।',tags:['ফ্রি ক্লাস']},
+ {cat:'class',kind:'video',vid:'CkZl3j_ODeE',title:'SSC 2026 Physics: ১ম, ২য় ও ৩য় অধ্যায়ের গুরুত্বপূর্ণ সংক্ষিপ্ত প্রশ্ন',desc:'পদার্থবিজ্ঞানের প্রথম তিন অধ্যায়ের সবচেয়ে গুরুত্বপূর্ণ সংক্ষিপ্ত প্রশ্ন ও পরীক্ষার আগের টিপস।',tags:['SSC','Physics','সাজেশন']},
+ {cat:'class',kind:'video',vid:'CONAAMU1g5w',auto:1,title:'PhysiMax ফ্রি ক্লাস',desc:'PhysiMax-এর ফ্রি ক্লাস। ভিডিওটি সাইটেই দেখো।',tags:['ফ্রি ক্লাস']},
  {cat:'class',kind:'wa',title:'ফ্রি ডেমো ক্লাস',desc:'আমাদের পড়ানোর পদ্ধতি নিজে দেখে তারপর সিদ্ধান্ত নাও। ক্লাস, বিষয় ও সময় জানিয়ে WhatsApp-এ মেসেজ করো।',tags:['Class 6–9','SSC','Offline / Online'],msg:'আসসালামু আলাইকুম, PHYSIMAX-এর ফ্রি ডেমো ক্লাসে যোগ দিতে চাই। ক্লাস: ... বিষয়: ...'},
  {cat:'sheet',kind:'text',title:'বীজগণিতের গুরুত্বপূর্ণ সূত্র',desc:'বর্গ ও ঘনের সূত্র এক জায়গায়, দ্রুত রিভিশনের জন্য।',tags:['Class 7–SSC','Math'],
   sections:[{h:'বর্গের সূত্র',items:['(a + b)² = a² + 2ab + b²','(a − b)² = a² − 2ab + b²','a² − b² = (a + b)(a − b)','(a + b)² + (a − b)² = 2(a² + b²)','(a + b)² − (a − b)² = 4ab']},
@@ -692,9 +699,10 @@ const FREE=[
   sections:[{h:'যা যা করবে',items:['২৫ মিনিট পড়ো, ৫ মিনিট বিরতি নাও (পমোডোরো)।','পড়ার পর বই বন্ধ করে নিজে লিখে বা বলে মনে করার চেষ্টা করো।','ভুল করা অঙ্কগুলো আলাদা খাতায় লিখে সপ্তাহে একবার আবার করো।','মুখস্থের আগে কনসেপ্ট বুঝে নাও, তারপর অনুশীলন করো।','প্রতি সপ্তাহে একটি সেলফ-টেস্ট দাও এবং দুর্বল অধ্যায় চিহ্নিত করো।']}]}
 ];
 
-const grid=$('#fcGrid');
+const grid=$('#fcGrid');let curF='all';
 function render(f){
-  grid.innerHTML=FREE.map((c,i)=>(f==='all'||c.cat===f)?`<div class="card fc-card">
+  curF=f;grid.innerHTML=FREE.map((c,i)=>(f==='all'||c.cat===f)?`<div class="card fc-card">
+    ${c.kind==='video'&&/^[\w-]{11}$/.test(c.vid||'')?`<button class="fc-thumb" type="button" data-fc="${i}" aria-label="ভিডিও চালাও"><img src="https://i.ytimg.com/vi/${c.vid}/hqdefault.jpg" alt="" loading="lazy" onerror="this.style.display='none'"><i></i></button>`:''}
     <div class="fc-top"><span class="fc-badge">ফ্রি</span><span class="lvl" style="margin:0">${esc(CAT[c.cat]||'')}</span></div>
     <h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p>
     <div class="fc-tags">${(c.tags||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div>
@@ -707,11 +715,19 @@ document.querySelectorAll('[data-fc-f]').forEach(b=>b.addEventListener('click',(
 /* modal */
 const modal=$('#fcModal'),body=$('#fcBody');let last=null;
 function open(){last=document.activeElement;modal.classList.add('open');document.body.style.overflow='hidden';const x=$('#fcX');x&&x.focus()}
-function close(){modal.classList.remove('open');document.body.style.overflow='';last&&last.focus&&last.focus()}
+function close(){body.textContent='';modal.classList.remove('open');document.body.style.overflow='';last&&last.focus&&last.focus()}
 $('#fcX').addEventListener('click',close);
 modal.addEventListener('click',e=>{if(e.target===modal)close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close()});
 
+function showVideo(c){
+  if(!/^[\w-]{11}$/.test(c.vid||''))return;
+  body.innerHTML=`<span class="fc-badge">ফ্রি ক্লাস</span><h3 style="margin:10px 0 0;font-family:var(--head);font-size:1.25rem;line-height:1.4">${esc(c.title)}</h3>
+   <div class="fc-vid"><iframe src="https://www.youtube-nocookie.com/embed/${c.vid}?rel=0" title="${esc(c.title)}" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+   <p style="color:var(--mute)">${esc(c.desc)}</p>
+   <div class="fc-act"><a class="btn" href="https://www.youtube.com/watch?v=${c.vid}" target="_blank" rel="noopener noreferrer">YouTube-এ দেখো ↗</a><a class="btn primary" href="#contact" id="fcCta3">ফ্রি ক্লাসের জন্য যোগাযোগ</a></div>`;
+  $('#fcCta3').addEventListener('click',close);open();
+}
 function showText(c){
   body.innerHTML=`<span class="fc-badge">ফ্রি</span><h3 style="margin:10px 0 4px;font-family:var(--head);font-size:1.4rem">${esc(c.title)}</h3><p style="color:var(--mute)">${esc(c.desc)}</p>`+
    c.sections.map(s=>`<h4>${esc(s.h)}</h4><ul>${s.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')+
@@ -740,12 +756,15 @@ function showQuiz(c){
 }
 grid.addEventListener('click',e=>{
   const b=e.target.closest('[data-fc]');if(!b)return;const c=FREE[+b.dataset.fc];
-  if(c.kind==='text')showText(c);
+  if(c.kind==='video')showVideo(c);
+  else if(c.kind==='text')showText(c);
   else if(c.kind==='quiz')showQuiz(c);
   else if(c.kind==='link'){if(/^https?:\/\//i.test(c.link||''))window.open(c.link,'_blank','noopener,noreferrer')}
   else if(c.kind==='wa'){if(typeof wa==='function')window.open(wa(c.msg||''),'_blank','noopener,noreferrer')}
 });
 render('all');
+/* যেসব ভিডিওর শিরোনাম দেওয়া হয়নি, YouTube থেকে নিজে থেকে এনে বসায় (না পেলে ডিফল্ট নামই থাকে) */
+FREE.forEach(c=>{if(c.auto&&c.vid){try{fetch('https://www.youtube.com/oembed?url='+encodeURIComponent('https://youtu.be/'+c.vid)+'&format=json').then(r=>r.json()).then(j=>{if(j&&j.title){c.title=String(j.title);render(curF)}}).catch(()=>{})}catch(e){}}});
 })();
 </script>
 <div class="px" id="portal" role="dialog" aria-modal="true" aria-label="PHYSIMAX Student Portal">
