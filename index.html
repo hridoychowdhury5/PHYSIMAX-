@@ -241,7 +241,7 @@ footer{padding:50px 0 30px;border-top:1px solid var(--line)}
 .fc-card .btn{width:100%}
 .fc-thumb{position:relative;display:block;width:calc(100% + 56px);margin:-28px -28px 18px;padding:0;border:0;background:#000;cursor:pointer;aspect-ratio:16/9;overflow:hidden}.fc-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.fc-thumb:hover img{transform:scale(1.04)}
 .fc-thumb i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(0,229,255,.92);box-shadow:0 0 28px rgba(0,229,255,.45)}.fc-thumb i::after{content:"";position:absolute;left:21px;top:16px;border-left:17px solid #001418;border-top:11px solid transparent;border-bottom:11px solid transparent}
-.fc-vid{position:relative;aspect-ratio:16/9;margin:14px 0;border-radius:12px;overflow:hidden;background:#000}.fc-vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.fc-vid{position:relative;aspect-ratio:16/9;margin:14px 0;border-radius:12px;overflow:hidden;background:#000}.fc-vid video{position:absolute;inset:0;width:100%;height:100%;background:#000}.fc-vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .fc-sheet{max-width:700px;max-height:90vh;overflow-y:auto}
 .fc-sheet h4{font:600 1rem var(--body);color:var(--cyan);margin:18px 0 8px}
 .fc-sheet ul{list-style:none;display:grid;gap:7px}.fc-sheet li{padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);font-size:.97rem;word-break:break-word}
@@ -251,6 +251,25 @@ footer{padding:50px 0 30px;border-top:1px solid var(--line)}
 .fc-prog{color:var(--mute);font-size:.88rem}.fc-score{font:800 2.6rem var(--head);color:var(--cyan);margin:8px 0}
 .fc-act{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 @media(min-width:861px){.links{gap:20px;font-size:.92rem}}
+.lv-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.lv-grid .card h3{font-size:1.15rem;margin-bottom:10px;font-family:var(--body);font-weight:600}
+.lv-item{padding:14px 0;border-bottom:1px solid var(--line)}.lv-item:last-child{border:0}
+.lv-item h4{font:600 1.02rem var(--body);word-break:break-word}.lv-item p{color:var(--mute);font-size:.95rem;white-space:pre-wrap;word-break:break-word;margin:4px 0 0}
+.lv-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:.82rem;color:var(--mute)}
+.lv-tag{font-size:.78rem;font-weight:600;padding:2px 11px;border-radius:99px;border:1px solid rgba(0,229,255,.4);color:var(--cyan);background:rgba(0,229,255,.07)}
+.lv-mu{color:var(--mute);font-size:.95rem}.lv-err{color:#f87171;min-height:1.4em;font-size:.9rem}.lv-ok{color:var(--em)}
+.lv-del{margin-left:auto;color:#f87171}
+.lv-fm{display:grid;gap:12px}
+.adm-fab{position:fixed;left:12px;bottom:12px;z-index:40;background:rgba(20,20,20,.8);border:1px solid var(--line);color:var(--mute);font:600 .72rem var(--head);padding:5px 11px;border-radius:99px;cursor:pointer;opacity:.55;transition:.2s}.adm-fab:hover{opacity:1;color:#fff}
+.adm-sheet{max-width:780px;max-height:92vh;overflow-y:auto}
+.adm-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;padding-right:44px}.adm-head h3{font-family:var(--head);font-size:1.3rem}
+.adm-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.adm-tab{background:none;border:1px solid var(--line);color:var(--mute);font:600 .88rem var(--body);padding:7px 14px;border-radius:99px;cursor:pointer}.adm-tab.on{border-color:var(--cyan);color:var(--cyan);background:rgba(0,229,255,.08)}
+.adm-h{font:600 1rem var(--body);margin:20px 0 8px;color:var(--cyan)}
+.lv-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.lv-row:last-child{border:0}.lv-row .t{flex:1;min-width:0;word-break:break-word}.lv-row small{display:block;color:var(--mute)}
+.adm-enr{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.adm-enr input{width:90px}
+.field textarea,.field select{width:100%;background:var(--bg2);border:1px solid var(--line);color:#fff;font:400 1rem var(--body);padding:12px 14px;border-radius:10px}.field textarea{min-height:90px;resize:vertical}
+.field textarea:focus{outline:0;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,229,255,.15)}
+.fc-del{margin-top:8px;width:100%;color:#f87171}
+@media(max-width:860px){.lv-grid{grid-template-columns:1fr}.adm-enr{grid-template-columns:1fr 1fr}.adm-enr b{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -264,6 +283,7 @@ footer{padding:50px 0 30px;border-top:1px solid var(--line)}
       <a href="#courses">কোর্সসমূহ</a>
       <a href="#why">কেন PHYSIMAX</a>
       <a href="#schedule">ব্যাচ সময়সূচি</a>
+      <a href="#notice">নোটিশ</a>
       <a href="#free">ফ্রি কনটেন্ট</a>
       <a href="#teachers">শিক্ষকবৃন্দ</a>
       <a href="#contact">যোগাযোগ</a>
@@ -360,6 +380,16 @@ footer{padding:50px 0 30px;border-top:1px solid var(--line)}
       <div class="stat"><strong data-n="100" data-s="%">0</strong><span>প্রিন্টেড লেকচার শিট</span></div>
       <div class="stat"><strong data-n="15" data-s=" জন">0</strong><span>প্রতি ব্যাচে সর্বোচ্চ</span></div>
       <div class="stat"><strong data-n="100" data-s="%">0</strong><span>বেসিক ক্লিয়ারেন্স</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="notice">
+  <div class="wrap">
+    <div class="sec-head"><h2>নোটিশ বোর্ড ও দাগানো বই</h2><p>সর্বশেষ নোটিশ ও PHYSIMAX-এর দাগানো বই এখান থেকে দেখো।</p></div>
+    <div class="lv-grid">
+      <div class="card"><h3>📢 Notice Board</h3><div data-live="notices"></div></div>
+      <div class="card"><h3>📚 দাগানো বই</h3><div data-live="books"></div></div>
     </div>
   </div>
 </section>
@@ -480,15 +510,10 @@ footer{padding:50px 0 30px;border-top:1px solid var(--line)}
 
 <script>
 /* ================= PHYSIMAX CONFIG ================= */
-const ADMIN_NAME="admin";
-const ADMIN_PASS="physimax2026"; /* ← অ্যাডমিন পাসওয়ার্ড বদলাতে শুধু এই লাইনটি বদলাও */
-/* LIVE_CONFIG: Admin Panel → "Generate Live Config" থেকে কপি করা কোড দিয়ে নিচের লাইনটি (const LIVE_CONFIG = ...;) বদলে দাও। */
-const LIVE_CONFIG={"notices":[],"books":[],"enroll":{"2":{"Offline":20,"Online":0},"3":{"Offline":9,"Online":0},"5":{"Offline":44,"Online":0}},"questions":[],"hideQ":[]};
-const CFG_KEY="physimax_cfg_work_v1";
-function cfgBase(o){return Object.assign({notices:[],books:[],enroll:{},questions:[],hideQ:[]},o)}
-function getCfg(){try{const w=JSON.parse(localStorage.getItem(CFG_KEY));if(w&&typeof w==="object")return cfgBase(w)}catch(e){}return cfgBase(JSON.parse(JSON.stringify(LIVE_CONFIG)))}
-function setCfg(c){try{localStorage.setItem(CFG_KEY,JSON.stringify(c))}catch(e){}}
-function resetCfg(){try{localStorage.removeItem(CFG_KEY)}catch(e){}}
+/* Google Apps Script Web App URL এখানে বসাও। Admin Panel, নোটিশ, বই, ফ্রি কনটেন্ট ও এনরোল সংগ্রহ এটার ওপর চলে। */
+const API_URL="https://script.google.com/macros/s/AKfycbyjUYXmTZPpu7kQC7hMAq5coErLXTPNZo9BYgqd-ma60MNxqgcM_47V38rP6HMZaG7x/exec";
+/* Admin Panel থেকে এনরোল সংখ্যা সেট করার আগ পর্যন্ত এই ডিফল্ট দেখায় (কোর্স ID: 2=Class 7, 3=Class 8, 5=SSC) */
+const DEFAULT_ENROLL={"2":{"Offline":20,"Online":0},"3":{"Offline":9,"Online":0},"5":{"Offline":44,"Online":0}};
 </script>
 <script>
 /* ====== সম্পাদনযোগ্য তথ্য: নিজের নম্বর দিন ====== */
@@ -510,15 +535,15 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 /* ===== enrollment counts (এই ব্রাউজারে সংরক্ষিত) ===== */
 const EK="physimax_enroll_v1";
 function getEnr(){try{const a=JSON.parse(localStorage.getItem(EK));return Array.isArray(a)?a:[]}catch(e){return []}}
-const SHEET_URL=""; /* Google Apps Script Web App URL এখানে বসাও (গাইড দেখো) */
 let REMOTE=null;
+function apiUrl(q){return API_URL+(API_URL.indexOf("?")<0?"?":"&")+q}
 function addEnr(c,m,n,p){const a=getEnr();a.push({c:c,m:m,n:n,p:p,d:new Date().toISOString()});try{localStorage.setItem(EK,JSON.stringify(a))}catch(e){}
-  if(SHEET_URL){const co=courses.find(x=>x.id==c);
-    try{fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({id:c,batch:co?co.title:"",mode:m,name:n,phone:p})}).catch(()=>{})}catch(e){}
+  if(API_URL){const co=courses.find(x=>x.id==c);
+    try{fetch(API_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"enroll",id:c,batch:co?co.title:"",mode:m,name:n,phone:p})}).catch(()=>{})}catch(e){}
     if(REMOTE){const r=REMOTE[c]=REMOTE[c]||{Offline:0,Online:0};r[m]=(r[m]||0)+1}}}
-function loadRemote(){if(!SHEET_URL)return;fetch(SHEET_URL).then(r=>r.json()).then(j=>{if(j&&typeof j==="object"){REMOTE=j;refreshEnr()}}).catch(()=>{})}
-/* বেস সংখ্যা Admin Panel / LIVE_CONFIG থেকে আসে; নতুন এনরোলমেন্ট তার সাথে যোগ হয় */
-function enrHTML(id){const b=(getCfg().enroll||{})[id]||{};let off=b.Offline||0,on=b.Online||0;
+function loadRemote(){if(!API_URL)return;fetch(apiUrl("action=counts")).then(r=>r.json()).then(j=>{if(j&&typeof j==="object"){REMOTE=j;refreshEnr()}}).catch(()=>{})}
+/* বেস সংখ্যা Admin Panel থেকে আসে; নতুন এনরোলমেন্ট তার সাথে যোগ হয় */
+function enrHTML(id){const base=(window.PXL&&PXL.enroll())||DEFAULT_ENROLL,b=base[id]||{};let off=b.Offline||0,on=b.Online||0;
   if(REMOTE){const r=REMOTE[id]||{};off+=r.Offline||0;on+=r.Online||0}
   else{const a=getEnr().filter(x=>x.c==id);off+=a.filter(x=>x.m==="Offline").length;on+=a.filter(x=>x.m==="Online").length}
   return `<span>🏫 Offline: <b>${off}</b></span><span>💻 Online: <b>${on}</b></span><span>মোট এনরোলড: <b>${off+on}</b> জন</span>`}
@@ -651,6 +676,183 @@ $$("[data-n]").forEach(el=>el.textContent=bn(el.dataset.n)+el.dataset.s);
 $("#yr").textContent=new Date().getFullYear();
 loadRemote();
 </script>
+<button id="admBtn" class="adm-fab" type="button" aria-label="Admin">Admin</button>
+<div class="modal" id="admModal" role="dialog" aria-modal="true" aria-label="Admin">
+  <div class="sheet adm-sheet"><button class="x" id="admX" type="button" aria-label="বন্ধ করো">×</button><div id="admBody"></div></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s);
+const CK='physimax_live_cache_v2';
+let LIVE={notices:[],books:[],free:[],enroll:null,hidden:[]},PIN=null,AT='notice',subs=[];
+try{const c=JSON.parse(localStorage.getItem(CK));if(c&&Array.isArray(c.notices)&&Array.isArray(c.books))LIVE=Object.assign(LIVE,c)}catch(e){}
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+const safeUrl=u=>/^https?:\/\//i.test(String(u||''))?String(u):'';
+const ytId=u=>{u=String(u||'').trim();const m=u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);if(m)return m[1];return /^[\w-]{11}$/.test(u)?u:''};
+const ERR={bad_pin:'PIN ভুল হয়েছে।',locked:'অনেকবার ভুল হয়েছে। ১০ মিনিট পর চেষ্টা করো।',not_configured:'সার্ভারে ADMIN_PIN সেট করা নেই।',no_api:'API_URL বসানো হয়নি।',network:'সার্ভারে যোগাযোগ করা যাচ্ছে না।',bad_request:'ইনপুট সঠিক নয়, আবার দেখো।'};
+const errMsg=r=>ERR[r&&r.error]||'কিছু একটা সমস্যা হয়েছে।';
+function api(body){
+  if(!API_URL)return Promise.resolve({ok:false,error:'no_api'});
+  return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(r=>r.json()).catch(()=>({ok:false,error:'network'}));
+}
+function cache(){try{localStorage.setItem(CK,JSON.stringify(LIVE))}catch(e){}}
+function notify(){subs.forEach(f=>{try{f()}catch(e){}})}
+function say(msg,ok){const m=$('#admMsg');if(m){m.textContent=msg||'';m.className='lv-err'+(ok?' lv-ok':'')}}
+function authFail(r){if(r&&(r.error==='bad_pin'||r.error==='locked')){lock();}}
+
+/* ---------- সবার জন্য: Notice ও দাগানো বই (textContent ব্যবহার, innerHTML নয়) ---------- */
+function delBtn(action,id,after){
+  const b=el('button','btn sm lv-del','Delete');b.type='button';
+  b.addEventListener('click',function(){
+    if(!confirm('ডিলিট করবে?'))return;
+    api({action:action,pin:PIN,id:id}).then(function(r){if(r.ok){after();cache();paint();notify()}else{authFail(r);say(errMsg(r))}});
+  });
+  return b;
+}
+function paint(){
+  document.querySelectorAll('[data-live]').forEach(function(box){
+    box.textContent='';const kind=box.dataset.live;
+    if(kind==='notices'){
+      if(!LIVE.notices.length)box.appendChild(el('p','lv-mu','এখনো কোনো নোটিশ নেই।'));
+      LIVE.notices.forEach(function(n){
+        const d=el('div','lv-item');d.appendChild(el('h4',null,n.title));
+        if(n.body)d.appendChild(el('p',null,n.body));
+        const m=el('div','lv-meta');m.appendChild(el('span',null,n.date));
+        if(PIN)m.appendChild(delBtn('delNotice',n.id,function(){LIVE.notices=LIVE.notices.filter(x=>x.id!==n.id)}));
+        d.appendChild(m);box.appendChild(d);
+      });
+    }else if(kind==='books'){
+      if(!LIVE.books.length)box.appendChild(el('p','lv-mu','এখনো কোনো দাগানো বই যোগ করা হয়নি।'));
+      LIVE.books.forEach(function(b){
+        const d=el('div','lv-item');d.appendChild(el('span','lv-tag',b.subject));
+        if(b.desc)d.appendChild(el('p',null,b.desc));
+        const m=el('div','lv-meta'),u=safeUrl(b.link);
+        if(u){const a=el('a','btn sm','📄 খোলো');a.href=u;a.target='_blank';a.rel='noopener noreferrer';m.appendChild(a)}
+        if(PIN)m.appendChild(delBtn('delBook',b.id,function(){LIVE.books=LIVE.books.filter(x=>x.id!==b.id)}));
+        d.appendChild(m);box.appendChild(d);
+      });
+    }
+  });
+}
+function loadLive(){
+  if(!API_URL){paint();notify();return Promise.resolve()}
+  return fetch(API_URL+(API_URL.indexOf('?')<0?'?':'&')+'action=data').then(r=>r.json()).then(function(j){
+    if(j&&Array.isArray(j.notices)&&Array.isArray(j.books)){
+      LIVE={notices:j.notices,books:j.books,free:Array.isArray(j.free)?j.free:[],enroll:(j.enroll&&typeof j.enroll==='object')?j.enroll:null,hidden:Array.isArray(j.hidden)?j.hidden:[]};cache();
+    }
+  }).catch(function(){}).then(function(){paint();notify();if(window.refreshEnr)window.refreshEnr()});
+}
+
+/* ---------- Admin ---------- */
+const modal=$('#admModal'),body=$('#admBody');
+function openM(){modal.classList.add('open');document.body.style.overflow='hidden';PIN?showPanel():showPin()}
+function closeM(){modal.classList.remove('open');document.body.style.overflow=''}
+function lock(){PIN=null;closeM();paint();notify()}
+$('#admBtn').addEventListener('click',openM);
+$('#admX').addEventListener('click',closeM);
+modal.addEventListener('click',e=>{if(e.target===modal)closeM()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeM()});
+
+function showPin(){
+  body.innerHTML='<h3 style="font-family:var(--head);font-size:1.3rem;margin-bottom:14px">Admin Access</h3><form id="pinF" class="lv-fm" novalidate><div class="field"><label for="pinI">Admin PIN</label><input id="pinI" type="password" autocomplete="off" maxlength="40" required></div><p class="lv-err" id="admMsg" role="alert"></p><button class="btn primary" type="submit">আনলক</button></form>';
+  const i=$('#pinI');i.focus();
+  $('#pinF').addEventListener('submit',function(e){
+    e.preventDefault();const v=i.value;if(!v)return;const b=e.target.querySelector('button');b.disabled=true;say('যাচাই হচ্ছে...');
+    api({action:'auth',pin:v}).then(function(r){b.disabled=false;i.value='';
+      if(r.ok){PIN=v;paint();notify();showPanel()}else say(errMsg(r));
+    });
+  });
+}
+function showPanel(){
+  const T=[['notice','📢 নোটিশ'],['book','📚 দাগানো বই'],['free','🎁 ফ্রি কনটেন্ট'],['enr','🎓 এনরোল সংখ্যা']];
+  body.innerHTML='<div class="adm-head"><h3>🛡 Admin Panel</h3><button class="btn sm" id="admLock" type="button">🔒 Lock</button></div><div class="adm-tabs" id="admTabs">'+T.map(t=>'<button class="adm-tab '+(t[0]===AT?'on':'')+'" type="button" data-t="'+t[0]+'">'+t[1]+'</button>').join('')+'</div><p class="lv-err" id="admMsg" role="alert"></p><div id="admPane"></div>';
+  $('#admLock').addEventListener('click',lock);
+  $('#admTabs').addEventListener('click',function(e){const b=e.target.closest('[data-t]');if(!b)return;AT=b.dataset.t;showPanel()});
+  ({notice:tabNotice,book:tabBook,free:tabFree,enr:tabEnr})[AT]();
+}
+function row(title,sub,tag,onDel){
+  const r=el('div','lv-row'),t=el('div','t');t.appendChild(document.createTextNode(title));
+  if(sub){t.appendChild(el('small',null,sub))}
+  if(tag){const g=el('span','lv-tag',tag);r.appendChild(g)}
+  r.insertBefore(t,r.firstChild);
+  const b=el('button','btn sm lv-del','Delete');b.type='button';b.addEventListener('click',function(){if(confirm('ডিলিট করবে?'))onDel()});r.appendChild(b);return r;
+}
+function send(body,ok,form){
+  say('অপেক্ষা করো...');
+  api(Object.assign({pin:PIN},body)).then(function(r){
+    if(r.ok){ok(r);cache();paint();notify();if(form)form.reset();showPanel();say('সম্পন্ন ✓',1)}
+    else{authFail(r);say(errMsg(r))}
+  });
+}
+function tabNotice(){
+  const p=$('#admPane');
+  p.innerHTML='<form id="fN" class="lv-fm"><div class="field"><label>শিরোনাম</label><input name="t" maxlength="80" required></div><div class="field"><label>বিবরণ (ঐচ্ছিক)</label><textarea name="b" maxlength="500"></textarea></div><button class="btn primary" type="submit">নোটিশ প্রকাশ করো</button></form><h4 class="adm-h">চলমান নোটিশ</h4><div id="admList"></div>';
+  $('#fN').addEventListener('submit',function(e){e.preventDefault();const f=e.target,t=f.t.value.trim();if(!t)return;
+    send({action:'addNotice',title:t,body:f.b.value.trim()},r=>{LIVE.notices.unshift(r.item)},f)});
+  const l=$('#admList');if(!LIVE.notices.length)l.appendChild(el('p','lv-mu','কোনো নোটিশ নেই।'));
+  LIVE.notices.forEach(n=>l.appendChild(row(n.title,n.date,'',()=>send({action:'delNotice',id:n.id},()=>{LIVE.notices=LIVE.notices.filter(x=>x.id!==n.id)}))));
+}
+function tabBook(){
+  const p=$('#admPane');
+  p.innerHTML='<form id="fB" class="lv-fm"><div class="field"><label>বিষয়</label><input name="s" maxlength="60" required placeholder="যেমন: Physics"></div><div class="field"><label>বিবরণ / অধ্যায় (ঐচ্ছিক)</label><input name="d" maxlength="200"></div><div class="field"><label>Drive / PDF লিংক</label><input name="l" type="url" required placeholder="https://..."></div><button class="btn primary" type="submit">বই যোগ করো</button></form><h4 class="adm-h">যোগ করা বই</h4><div id="admList"></div>';
+  $('#fB').addEventListener('submit',function(e){e.preventDefault();const f=e.target,l=f.l.value.trim();
+    if(!safeUrl(l)){say('লিংক http:// বা https:// দিয়ে শুরু হতে হবে।');return}
+    send({action:'addBook',subject:f.s.value.trim(),desc:f.d.value.trim(),link:l},r=>{LIVE.books.unshift(r.item)},f)});
+  const l=$('#admList');if(!LIVE.books.length)l.appendChild(el('p','lv-mu','কোনো বই নেই।'));
+  LIVE.books.forEach(b=>l.appendChild(row(b.subject+(b.desc?' · '+b.desc:''),b.link,'',()=>send({action:'delBook',id:b.id},()=>{LIVE.books=LIVE.books.filter(x=>x.id!==b.id)}))));
+}
+function tabFree(){
+  const p=$('#admPane');
+  p.innerHTML='<form id="fF" class="lv-fm"><div class="field"><label>ধরন</label><select name="k"><option value="video">ভিডিও (YouTube লিংক)</option><option value="link">নোট / PDF / Drive লিংক</option><option value="text">লেখা (সূত্র, টিপস, নোট)</option></select></div>'+
+   '<div class="field"><label>কোন ট্যাবে দেখাবে</label><select name="c"><option value="class">ফ্রি ক্লাস</option><option value="sheet">ফ্রি নোট / সূত্র</option><option value="tips">টিপস</option></select></div>'+
+   '<div class="field"><label>শিরোনাম</label><input name="t" maxlength="120" required></div><div class="field"><label>ছোট বিবরণ (ঐচ্ছিক)</label><input name="d" maxlength="300"></div>'+
+   '<div class="field"><label>ট্যাগ (কমা দিয়ে, ঐচ্ছিক)</label><input name="g" maxlength="120" placeholder="SSC, Physics"></div>'+
+   '<div class="field" id="fU"><label id="fUL">YouTube ভিডিও লিংক</label><input name="u" maxlength="500" placeholder="https://youtu.be/..."></div>'+
+   '<div class="field hide" id="fBd"><label>লেখা (প্রতি লাইন আলাদা পয়েন্ট হবে)</label><textarea name="b" maxlength="3000"></textarea></div>'+
+   '<button class="btn primary" type="submit">যোগ করো</button></form><h4 class="adm-h">ফ্রি কনটেন্টের তালিকা</h4><div id="admList"></div><div class="fc-act"><button class="btn sm" type="button" id="fRs">ডিলিট করা ডিফল্ট কনটেন্ট ফিরিয়ে আনো</button></div>';
+  const f=$('#fF');
+  f.k.addEventListener('change',function(){const k=f.k.value;$('#fU').classList.toggle('hide',k==='text');$('#fBd').classList.toggle('hide',k!=='text');$('#fUL').textContent=k==='video'?'YouTube ভিডিও লিংক':'লিংক (Drive / PDF / ওয়েবসাইট)';
+    if(k==='video')f.c.value='class';else if(k==='text')f.c.value='tips';else f.c.value='sheet'});
+  f.addEventListener('submit',function(e){
+    e.preventDefault();const k=f.k.value,t=f.t.value.trim(),u=f.u.value.trim(),b=f.b.value.trim();if(!t)return;
+    const body={action:'addFree',kind:k,cat:f.c.value,title:t,desc:f.d.value.trim(),tags:f.g.value.trim()};
+    if(k==='video'){const id=ytId(u);if(!id){say('সঠিক YouTube লিংক দাও।');return}body.vid=id}
+    else if(k==='link'){if(!safeUrl(u)){say('লিংক http:// বা https:// দিয়ে শুরু হতে হবে।');return}body.link=u}
+    else{if(!b){say('লেখা দাও।');return}body.body=b}
+    send(body,r=>{LIVE.free.unshift(r.item)},f);
+  });
+  const l=$('#admList'),defs=(window.PXL&&PXL.defaults)?PXL.defaults().filter(c=>LIVE.hidden.indexOf(c.id)<0):[];
+  if(!LIVE.free.length&&!defs.length)l.appendChild(el('p','lv-mu','কোনো কনটেন্ট নেই।'));
+  LIVE.free.forEach(c=>l.appendChild(row(c.title,c.kind==='video'?'ভিডিও':c.kind==='link'?'লিংক':'লেখা','নতুন',()=>send({action:'delFree',id:c.id},()=>{LIVE.free=LIVE.free.filter(x=>x.id!==c.id)}))));
+  defs.forEach(c=>l.appendChild(row(c.title,c.kind,'ডিফল্ট',()=>send({action:'hideDefault',id:c.id},()=>{LIVE.hidden.push(c.id)}))));
+  $('#fRs').addEventListener('click',()=>send({action:'showDefaults'},()=>{LIVE.hidden=[]}));
+}
+function tabEnr(){
+  const p=$('#admPane'),cs=typeof courses!=='undefined'?courses:[],cur=(LIVE.enroll||DEFAULT_ENROLL);
+  p.innerHTML='<p class="lv-mu" style="margin-bottom:10px">প্রতিটি কোর্সের বর্তমান শিক্ষার্থী সংখ্যা দাও। সাইটে নতুন এনরোলমেন্ট এর সাথে যোগ হয়ে মোট দেখায়।</p><form id="fE" class="lv-fm"><div id="admList"></div><button class="btn primary" type="submit">সংখ্যা সেভ করো</button></form>';
+  const l=$('#admList');
+  cs.forEach(c=>{const v=cur[c.id]||{},r=el('div','adm-enr');r.appendChild(el('b',null,c.title));
+    ['Offline','Online'].forEach(m=>{const lb=el('label','lv-mu',m+' ');const i=document.createElement('input');i.type='number';i.min='0';i.max='99999';i.value=v[m]||0;i.dataset.c=c.id;i.dataset.m=m;lb.appendChild(i);r.appendChild(lb)});l.appendChild(r)});
+  $('#fE').addEventListener('submit',function(e){e.preventDefault();const en={};
+    l.querySelectorAll('input').forEach(i=>{en[i.dataset.c]=en[i.dataset.c]||{Offline:0,Online:0};en[i.dataset.c][i.dataset.m]=Math.max(0,parseInt(i.value)||0)});
+    send({action:'setEnroll',enroll:en},r=>{LIVE.enroll=r.enroll||en;if(window.refreshEnr)window.refreshEnr()});
+  });
+}
+
+/* অন্য স্ক্রিপ্টের জন্য */
+window.PXL={isAdmin:()=>!!PIN,free:()=>LIVE.free,hidden:()=>LIVE.hidden,enroll:()=>LIVE.enroll||DEFAULT_ENROLL,onData:f=>subs.push(f),paint:paint,
+  delFree:function(id,isDefault){
+    if(!confirm('ডিলিট করবে?'))return;
+    api(isDefault?{action:'hideDefault',pin:PIN,id:id}:{action:'delFree',pin:PIN,id:id}).then(function(r){
+      if(r.ok){if(isDefault)LIVE.hidden.push(id);else LIVE.free=LIVE.free.filter(x=>x.id!==id);cache();notify()}else{authFail(r);alert(errMsg(r))}
+    });
+  }};
+paint();loadLive();
+setInterval(function(){if(!document.hidden)loadLive()},60000);
+})();
+</script>
 <div class="modal" id="fcModal" role="dialog" aria-modal="true" aria-label="ফ্রি কনটেন্ট">
   <div class="sheet fc-sheet">
     <button class="x" id="fcX" type="button" aria-label="বন্ধ করো">×</button>
@@ -662,9 +864,10 @@ loadRemote();
 (function(){
 'use strict';
 const $=s=>document.querySelector(s);
+const P=window.PXL||{isAdmin:()=>false,free:()=>[],hidden:()=>[],onData(){},delFree(){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CAT={class:'ফ্রি ক্লাস',sheet:'ফ্রি নোট',quiz:'ফ্রি কুইজ',tips:'টিপস'};
-const BTN={text:'দেখো',quiz:'কুইজ দাও',link:'খোলো ↗',wa:'ফ্রি ক্লাস বুক করো',video:'▶ ভিডিও দেখো'};
+const BTN={text:'দেখো',quiz:'কুইজ দাও',link:'খোলো ↗',wa:'ফ্রি ক্লাস বুক করো',video:'▶ ভিডিও দেখো',file:'▶ ক্লাস দেখো'};
 
 /* ===== নতুন ফ্রি কনটেন্ট যোগ করতে নিচের তালিকায় একটি নতুন { ... } যোগ করো =====
    cat  : "class" | "sheet" | "quiz" | "tips"   (কোন ট্যাবে দেখাবে)
@@ -673,7 +876,7 @@ const BTN={text:'দেখো',quiz:'কুইজ দাও',link:'খোলো 
    {cat:"class",kind:"video",vid:"a7F5RbPAAPA",title:"ফ্রি ক্লাস: বীজগণিত",desc:"...",tags:["Class 9","Math"]},
    উদাহরণ (Drive/PDF নোট):
    {cat:"sheet",kind:"link",title:"অধ্যায় ১ নোট",desc:"...",tags:["SSC","Physics"],link:"https://drive.google.com/..."}, */
-const FREE=[
+const FREE_DEFAULT=[
  {cat:'class',kind:'video',vid:'a7F5RbPAAPA',title:'Matrix & Determinant Basic Class',desc:'Matrix ও Determinant-এর বেসিক ধারণা সহজ উদাহরণে, কনটেস্ট ও HSC প্রস্তুতির জন্য।',tags:['HSC','Math','Matrix']},
  {cat:'class',kind:'video',vid:'EFTx75bAGCY',auto:1,title:'PhysiMax ফ্রি ক্লাস',desc:'PhysiMax-এর ফ্রি ক্লাস। ভিডিওটি সাইটেই দেখো।',tags:['ফ্রি ক্লাস']},
  {cat:'class',kind:'video',vid:'CkZl3j_ODeE',title:'SSC 2026 Physics: ১ম, ২য় ও ৩য় অধ্যায়ের গুরুত্বপূর্ণ সংক্ষিপ্ত প্রশ্ন',desc:'পদার্থবিজ্ঞানের প্রথম তিন অধ্যায়ের সবচেয়ে গুরুত্বপূর্ণ সংক্ষিপ্ত প্রশ্ন ও পরীক্ষার আগের টিপস।',tags:['SSC','Physics','সাজেশন']},
@@ -696,17 +899,26 @@ const FREE=[
      {q:'পানির রাসায়নিক সংকেত কোনটি?',o:['CO₂','H₂O','O₂','NaCl'],a:1},
      {q:'নিউটনের প্রথম গতিসূত্র কোন ধর্মের কথা বলে?',o:['জড়তা','ত্বরণ','ঘর্ষণ','চাপ'],a:0}]},
  {cat:'tips',kind:'text',title:'পড়াশোনার ৫টি কার্যকর টিপস',desc:'কম সময়ে বেশি মনে রাখার সহজ কৌশল।',tags:['সব ক্লাস'],
-  sections:[{h:'যা যা করবে',items:['২৫ মিনিট পড়ো, ৫ মিনিট বিরতি নাও (পমোডোরো)।','পড়ার পর বই বন্ধ করে নিজে লিখে বা বলে মনে করার চেষ্টা করো।','ভুল করা অঙ্কগুলো আলাদা খাতায় লিখে সপ্তাহে একবার আবার করো।','মুখস্থের আগে কনসেপ্ট বুঝে নাও, তারপর অনুশীলন করো।','প্রতি সপ্তাহে একটি সেলফ-টেস্ট দাও এবং দুর্বল অধ্যায় চিহ্নিত করো।']}]}
-];
+  sections:[{h:'যা যা করবে',items:['২৫ মিনিট পড়ো, ৫ মিনিট বিরতি নাও (পমোডোরো)।','পড়ার পর বই বন্ধ করে নিজে লিখে বা বলে মনে করার চেষ্টা করো।','ভুল করা অঙ্কগুলো আলাদা খাতায় লিখে সপ্তাহে একবার আবার করো।','মুখস্থের আগে কনসেপ্ট বুঝে নাও, তারপর অনুশীলন করো।','প্রতি সপ্তাহে একটি সেলফ-টেস্ট দাও এবং দুর্বল অধ্যায় চিহ্নিত করো।']}]},
+ {cat:'class',kind:'file',first:1,src:'videos/ict-logic-gate.mp4',thumb:'images/ict-logic-gate.jpg',title:'HSC ICT অধ্যায় ৩.২: লজিক গেটের বেসিক',desc:'লজিক গেট কী, AND, OR ও NOT গেটের প্রতীক ও কাজ, বোর্ডে এঁকে ধাপে ধাপে বোঝানো সম্পূর্ণ ক্লাস।',tags:['HSC','ICT','অধ্যায় ৩.২','সম্পূর্ণ ক্লাস']}
+].map((c,i)=>(c.id='d'+(i+1),c)); /* নতুন ডিফল্ট কার্ড যোগ করলে শেষে যোগ করো, যাতে আইডি না বদলায় */
+if(window.PXL)window.PXL.defaults=()=>FREE_DEFAULT;
+let LIST=[];
+function build(){
+  const hid=P.hidden(),live=P.free().map(x=>{const o={id:x.id,live:1,cat:x.cat,kind:x.kind,title:x.title,desc:x.desc||'',tags:x.tags||[]};
+    if(x.kind==='video')o.vid=x.vid;else if(x.kind==='link')o.link=x.link;else{o.kind='text';o.sections=[{h:'',items:String(x.body||'').split(/\r?\n/).filter(Boolean)}]}return o});
+  const dfl=FREE_DEFAULT.filter(c=>hid.indexOf(c.id)<0);
+  return dfl.filter(c=>c.first).concat(live,dfl.filter(c=>!c.first));
+}
 
 const grid=$('#fcGrid');let curF='all';
 function render(f){
-  curF=f;grid.innerHTML=FREE.map((c,i)=>(f==='all'||c.cat===f)?`<div class="card fc-card">
-    ${c.kind==='video'&&/^[\w-]{11}$/.test(c.vid||'')?`<button class="fc-thumb" type="button" data-fc="${i}" aria-label="ভিডিও চালাও"><img src="https://i.ytimg.com/vi/${c.vid}/hqdefault.jpg" alt="" loading="lazy" onerror="this.style.display='none'"><i></i></button>`:''}
+  curF=f;LIST=build();grid.innerHTML=LIST.map((c,i)=>(f==='all'||c.cat===f)?`<div class="card fc-card">
+    ${(c.kind==='video'&&/^[\w-]{11}$/.test(c.vid||''))||(c.kind==='file'&&c.thumb)?`<button class="fc-thumb" type="button" data-fc="${i}" aria-label="ভিডিও চালাও"><img src="${c.kind==='file'?esc(c.thumb):'https://i.ytimg.com/vi/'+c.vid+'/hqdefault.jpg'}" alt="" loading="lazy" onerror="this.style.display='none'"><i></i></button>`:''}
     <div class="fc-top"><span class="fc-badge">ফ্রি</span><span class="lvl" style="margin:0">${esc(CAT[c.cat]||'')}</span></div>
     <h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p>
     <div class="fc-tags">${(c.tags||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div>
-    <button class="btn" type="button" data-fc="${i}">${BTN[c.kind]||'দেখো'}</button></div>`:'').join('');
+    <button class="btn" type="button" data-fc="${i}">${BTN[c.kind]||'দেখো'}</button>${P.isAdmin()?`<button class="btn fc-del" type="button" data-fcdel="${i}">Delete</button>`:''}</div>`:'').join('');
 }
 document.querySelectorAll('[data-fc-f]').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('[data-fc-f]').forEach(x=>x.classList.remove('on'));b.classList.add('on');render(b.dataset.fcF);
@@ -720,6 +932,13 @@ $('#fcX').addEventListener('click',close);
 modal.addEventListener('click',e=>{if(e.target===modal)close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close()});
 
+function showFile(c){
+  body.innerHTML=`<span class="fc-badge">ফ্রি ক্লাস</span><h3 style="margin:10px 0 0;font-family:var(--head);font-size:1.25rem;line-height:1.4">${esc(c.title)}</h3>
+   <div class="fc-vid"><video controls playsinline preload="metadata" poster="${esc(c.thumb||'')}" src="${esc(c.src)}">আপনার ব্রাউজার ভিডিও সাপোর্ট করছে না।</video></div>
+   <p style="color:var(--mute)">${esc(c.desc)}</p>
+   <div class="fc-act"><a class="btn primary" href="#contact" id="fcCta4">ফ্রি ক্লাসের জন্য যোগাযোগ</a></div>`;
+  $('#fcCta4').addEventListener('click',close);open();
+}
 function showVideo(c){
   if(!/^[\w-]{11}$/.test(c.vid||''))return;
   body.innerHTML=`<span class="fc-badge">ফ্রি ক্লাস</span><h3 style="margin:10px 0 0;font-family:var(--head);font-size:1.25rem;line-height:1.4">${esc(c.title)}</h3>
@@ -730,7 +949,7 @@ function showVideo(c){
 }
 function showText(c){
   body.innerHTML=`<span class="fc-badge">ফ্রি</span><h3 style="margin:10px 0 4px;font-family:var(--head);font-size:1.4rem">${esc(c.title)}</h3><p style="color:var(--mute)">${esc(c.desc)}</p>`+
-   c.sections.map(s=>`<h4>${esc(s.h)}</h4><ul>${s.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')+
+   c.sections.map(s=>`${s.h?`<h4>${esc(s.h)}</h4>`:''}<ul>${s.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')+
    `<div class="fc-act"><a class="btn primary" href="#contact" id="fcCta">ফ্রি ক্লাসের জন্য যোগাযোগ</a></div>`;
   $('#fcCta').addEventListener('click',close);open();
 }
@@ -755,16 +974,19 @@ function showQuiz(c){
   q();open();
 }
 grid.addEventListener('click',e=>{
-  const b=e.target.closest('[data-fc]');if(!b)return;const c=FREE[+b.dataset.fc];
-  if(c.kind==='video')showVideo(c);
+  const d=e.target.closest('[data-fcdel]');if(d){const x=LIST[+d.dataset.fcdel];if(x)P.delFree(x.id,!x.live);return}
+  const b=e.target.closest('[data-fc]');if(!b)return;const c=LIST[+b.dataset.fc];if(!c)return;
+  if(c.kind==='file')showFile(c);
+  else if(c.kind==='video')showVideo(c);
   else if(c.kind==='text')showText(c);
   else if(c.kind==='quiz')showQuiz(c);
   else if(c.kind==='link'){if(/^https?:\/\//i.test(c.link||''))window.open(c.link,'_blank','noopener,noreferrer')}
   else if(c.kind==='wa'){if(typeof wa==='function')window.open(wa(c.msg||''),'_blank','noopener,noreferrer')}
 });
+P.onData(()=>render(curF));
 render('all');
 /* যেসব ভিডিওর শিরোনাম দেওয়া হয়নি, YouTube থেকে নিজে থেকে এনে বসায় (না পেলে ডিফল্ট নামই থাকে) */
-FREE.forEach(c=>{if(c.auto&&c.vid){try{fetch('https://www.youtube.com/oembed?url='+encodeURIComponent('https://youtu.be/'+c.vid)+'&format=json').then(r=>r.json()).then(j=>{if(j&&j.title){c.title=String(j.title);render(curF)}}).catch(()=>{})}catch(e){}}});
+FREE_DEFAULT.forEach(c=>{if(c.auto&&c.vid){try{fetch('https://www.youtube.com/oembed?url='+encodeURIComponent('https://youtu.be/'+c.vid)+'&format=json').then(r=>r.json()).then(j=>{if(j&&j.title){c.title=String(j.title);render(curF)}}).catch(()=>{})}catch(e){}}});
 })();
 </script>
 <div class="px" id="portal" role="dialog" aria-modal="true" aria-label="PHYSIMAX Student Portal">
@@ -863,7 +1085,7 @@ function cnt(k,n){const o=D().prog[k]||{};let d=0;for(let i=0;i<n;i++)if(o[i])d+
 function totals(){let t=0,d=0;G().forEach((s,si)=>s.p.forEach((p,pi)=>{t+=p[1].length;d+=cnt(key(si,pi),p[1].length)}));return{t:t,d:d}}
 const todayPlan=()=>D().plan.filter(p=>p.date===today()).concat(D().targets.filter(t=>t.date===today()).map(t=>({id:t.id,t:t.topic,s:t.s,done:t.done})));
 function rating(){const a=totals(),pl=todayPlan(),pr=pl.length?pl.filter(x=>x.done).length/pl.length:0,h=D().hist[0],ex=h?h.acc/100:0;return Math.round((a.d/a.t*6+pr*2.5+ex*1.5)*10)/10}
-const bank=()=>{const c=getCfg();return DEF().filter(q=>c.hideQ.indexOf(q.id)<0).concat(c.questions,D().qs)};
+const bank=()=>DEF().concat(D().qs);
 const bar=p=>`<div class="px-bar2"><i style="width:${p}%"></i></div>`;
 const subjOpts=sel=>G().map(s=>`<option ${s.n===sel?'selected':''}>${esc(s.n)}</option>`).join('');
 
@@ -923,19 +1145,11 @@ bak(){
 }};
 
 /* ===== Admin, Notices, Target Planner ===== */
-const isAdmin=()=>DB.session==='admin'&&!!U()&&U().admin===true;
 const tomorrow=()=>{const d=new Date();d.setDate(d.getDate()+1);return d.toLocaleDateString('en-CA')};
 const fd=d=>{try{return new Date(d+'T00:00:00').toLocaleDateString('bn-BD',{weekday:'short',day:'numeric',month:'short'})}catch(e){return d}};
-let TG=null,AS='notice',GEN='';
-function ed(fn){const c=getCfg();fn(c);setCfg(c);if(window.refreshEnr)window.refreshEnr()}
-function noticeCard(){
-  const n=getCfg().notices;if(!n.length)return'';
-  return`<div class="px-c" style="border-color:rgba(251,191,36,.4)"><h2>📢 নোটিশ</h2>${n.map(x=>`<div class="px-li" style="align-items:flex-start"><span class="t">${esc(x.t)}<br><span class="px-mu">${esc(x.d)}</span></span></div>`).join('')}</div>`;
-}
-function adminBooks(){
-  const b=getCfg().books;if(!b.length)return'';
-  return`<div class="px-c" style="border-color:rgba(0,229,255,.3)"><h2>PHYSIMAX-এর দাগানো বই</h2><div class="px-g3">${b.map(x=>`<div class="px-c" style="background:var(--bg)"><span class="px-tag">${esc(x.s)}</span><h3 style="margin-top:8px">${esc(x.ti||x.ch)}</h3><p class="px-mu">অধ্যায়: ${esc(x.ch)}</p><a class="btn sm" style="margin-top:8px" href="${esc(x.ln)}" target="_blank" rel="noopener noreferrer">📄 Drive/PDF খোলো</a></div>`).join('')}</div></div>`;
-}
+let TG=null;
+function noticeCard(){return'<div class="px-c" style="border-color:rgba(251,191,36,.4)"><h2>📢 নোটিশ</h2><div data-live="notices"></div></div>'}
+function adminBooks(){return'<div class="px-c" style="border-color:rgba(0,229,255,.3)"><h2>PHYSIMAX-এর দাগানো বই</h2><div data-live="books"></div></div>'}
 V.tgt=function(){
   if(!TG)TG={g:D().group,si:0,ci:'0|0',date:today(),t:''};
   const L=SYL[TG.g];if(TG.si>=L.length)TG.si=0;const sub=L[TG.si];
@@ -957,63 +1171,29 @@ V.tgt=function(){
    <div style="display:flex;gap:10px;margin:12px 0"><input type="checkbox" data-c="ttick" data-id="${t.id}" ${t.done?'checked':''} aria-label="পড়া শেষ"><div><h3 style="margin:0;${t.done?'text-decoration:line-through;color:var(--mute)':''}">${esc(t.topic)}</h3><p class="px-mu">${esc(t.g)} · ${esc(t.s)}<br>${esc(t.ch)}</p></div></div>
    <div class="px-row"><span class="px-tag ${t.done?'e':'a'}">${t.done?'✓ সম্পন্ন':'বাকি'}</span><button class="btn sm" type="button" data-a="trm" data-id="${t.id}">Remove</button></div></div>`}).join('')||'<p class="px-mu">এখনো কোনো টার্গেট সেট করোনি।</p>'}</div>`;
 };
-V.adm=function(){
-  const c=getCfg(),cs=typeof courses!=='undefined'?courses:[],en=getEnr();
-  const SUB=[['notice','📢 নোটিশ'],['book','📚 দাগানো বই'],['enr','🎓 কোর্স ও এনরোল'],['q','📝 প্রশ্ন'],['gen','⚙ Live Config']];
-  let h=`<div class="px-chips">${SUB.map(x=>`<button type="button" class="px-chip ${AS===x[0]?'on':''}" data-a="asub" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>`;
-  if(AS==='notice')h+=`<div class="px-g2"><div class="px-c"><h2>নতুন নোটিশ</h2><form data-f="nadd" class="px-fm"><textarea name="nt" required maxlength="400" placeholder="নোটিশের লেখা" style="min-height:100px;font-family:inherit"></textarea><button class="btn primary" type="submit">নোটিশ প্রকাশ করো</button></form></div>
-   <div class="px-c"><h2>চলমান নোটিশ (${c.notices.length})</h2>${c.notices.map(n=>`<div class="px-li"><span class="t">${esc(n.t)}<br><span class="px-mu">${esc(n.d)}</span></span><button class="btn sm" type="button" data-a="ndel" data-id="${n.id}">ডিলিট</button></div>`).join('')||'<p class="px-mu">কোনো নোটিশ নেই।</p>'}</div></div>`;
-  else if(AS==='book'){const names=[...new Set([].concat(...Object.values(SYL)).map(s=>s.n))];
-   h+=`<div class="px-g2"><div class="px-c"><h2>দাগানো বই যোগ করো</h2><form data-f="badd" class="px-fm"><input name="sj" list="adl" required placeholder="বিষয়"><datalist id="adl">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist><input name="ch" required placeholder="অধ্যায়"><input name="ti" placeholder="বইয়ের নাম (ঐচ্ছিক)"><input name="ln" type="url" required placeholder="Drive লিংক (https://...)"><button class="btn primary" type="submit">যোগ করো</button></form></div>
-   <div class="px-c"><h2>যোগ করা বই (${c.books.length})</h2>${c.books.map(b=>`<div class="px-li"><span class="t"><span class="px-tag">${esc(b.s)}</span>${esc(b.ch)}<br><span class="px-mu">${esc(b.ln)}</span></span><button class="btn sm" type="button" data-a="bdel" data-id="${b.id}">ডিলিট</button></div>`).join('')||'<p class="px-mu">কোনো বই নেই।</p>'}</div></div>`}
-  else if(AS==='enr')h+=`<div class="px-c"><h2>কোর্স ও এনরোল সংখ্যা</h2><p class="px-mu" style="margin-bottom:10px">এখানকার সংখ্যার সাথে নতুন এনরোলমেন্ট যোগ হয়ে সাইটে মোট দেখায়।</p>${cs.map(x=>{const b=(c.enroll||{})[x.id]||{};return`<div class="px-li" style="flex-wrap:wrap"><span class="t"><b>${esc(x.title)}</b></span><label class="px-ilabel">Offline <input type="number" min="0" value="${b.Offline||0}" data-c="aen" data-id="${x.id}" data-m="Offline"></label><label class="px-ilabel">Online <input type="number" min="0" value="${b.Online||0}" data-c="aen" data-id="${x.id}" data-m="Online"></label></div>`}).join('')}</div>
-   <div class="px-c"><h2>এনরোল করা শিক্ষার্থী (এই ডিভাইসে: ${en.length})</h2><p class="px-mu" style="margin-bottom:10px">অন্য ডিভাইসের এনরোলমেন্ট Google Sheet-এ জমা হয় (SHEET_URL বসালে)।</p>${en.map((e,i)=>{const co=cs.find(x=>x.id==e.c);return`<div class="px-li"><span class="t"><b>${esc(e.n)}</b> · ${esc(e.p)}<br><span class="px-mu">${esc(co?co.title:e.c)} · ${esc(e.m)} · ${esc(new Date(e.d).toLocaleDateString('en-GB'))}</span></span><button class="btn sm" type="button" data-a="edel" data-i="${i}">ডিলিট</button></div>`}).join('')||'<p class="px-mu">এই ডিভাইসে কোনো এনরোলমেন্ট নেই।</p>'}</div>`;
-  else if(AS==='q'){const all=DEF().filter(q=>c.hideQ.indexOf(q.id)<0).concat(c.questions);
-   h+=`<div class="px-g2"><div class="px-c"><h2>নতুন MCQ</h2><form data-f="qadm" class="px-fm"><input name="set" list="pdl2" required placeholder="সেট / বিষয়"><datalist id="pdl2">${[...new Set(all.map(q=>q.s))].map(s=>`<option value="${esc(s)}">`).join('')}</datalist><input name="q" required placeholder="প্রশ্ন"><div class="px-row">${[0,1,2,3].map(i=>`<input name="o${i}" required placeholder="অপশন ${'ABCD'[i]}">`).join('')}</div><select name="a"><option value="0">সঠিক: A</option><option value="1">সঠিক: B</option><option value="2">সঠিক: C</option><option value="3">সঠিক: D</option></select><button class="btn primary" type="submit">প্রশ্ন যোগ করো</button></form></div>
-   <div class="px-c"><h2>সব প্রশ্ন (${all.length})</h2>${all.map(q=>`<div class="px-li"><span class="t"><span class="px-tag">${esc(q.s)}</span>${esc(q.q)}</span><button class="btn sm" type="button" data-a="qdel" data-id="${q.id}">ডিলিট</button></div>`).join('')}</div></div>`}
-  else h+=`<div class="px-c"><h2>Generate Live Config</h2><p class="px-mu" style="margin-bottom:12px">Admin Panel-এ যা যোগ বা বাদ দিয়েছ তা সব শিক্ষার্থীর ডিভাইসে লাইভ করতে: ১) “Generate” চাপো ২) “কপি করো” চাপো ৩) <code>index.html</code>-এ <code>const LIVE_CONFIG = ...;</code> অংশটি এই কোড দিয়ে বদলাও ৪) ফাইলটি আবার আপলোড করো।</p>
-   <div class="px-row" style="margin-bottom:10px"><button class="btn primary" type="button" data-a="gen">Generate Live Config</button><button class="btn" type="button" data-a="gcp">কপি করো</button><button class="btn" type="button" data-a="greset">লাইভ কনফিগে ফিরো</button></div>
-   <textarea id="gOut" readonly placeholder="এখানে কোড তৈরি হবে" style="min-height:220px">${esc(GEN)}</textarea></div>`;
-  return h;
-};
 const AC={
   tgdate(b,id,v){TG.date=v==='tom'?tomorrow():today()},
-  trm(b,id){D().targets=D().targets.filter(t=>t.id!==id)},
-  asub(b,id,v){AS=v},
-  ndel(b,id){ed(c=>{c.notices=c.notices.filter(n=>n.id!==id)})},
-  bdel(b,id){ed(c=>{c.books=c.books.filter(n=>n.id!==id)})},
-  qdel(b,id){ed(c=>{if(/^d\d+$/.test(id)){if(c.hideQ.indexOf(id)<0)c.hideQ.push(id)}else c.questions=c.questions.filter(q=>q.id!==id)})},
-  edel(b){const a=getEnr();a.splice(+b.dataset.i,1);try{localStorage.setItem(EK,JSON.stringify(a))}catch(e){}if(window.refreshEnr)window.refreshEnr()},
-  gen(){GEN='const LIVE_CONFIG = '+JSON.stringify(getCfg(),null,1).replace(/</g,'\\u003c')+';';toast('Live Config তৈরি হয়েছে')},
-  gcp(){if(!GEN)AC.gen();const t=$('#gOut');if(t){t.value=GEN;t.select()}
-    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(GEN).then(()=>toast('কপি হয়েছে'),()=>{try{document.execCommand('copy')}catch(e){}toast('কপি হয়েছে')});else{try{document.execCommand('copy')}catch(e){}toast('কপি হয়েছে')}},
-  greset(){if(confirm('Admin Panel-এর সব অসংরক্ষিত পরিবর্তন মুছে LIVE_CONFIG-এ ফিরবে। নিশ্চিত?')){resetCfg();GEN='';if(window.refreshEnr)window.refreshEnr();toast('লাইভ কনফিগে ফেরা হয়েছে')}}
+  trm(b,id){D().targets=D().targets.filter(t=>t.id!==id)}
 };
 const FS={
   tgt(x){const t=x.tp.value.trim();if(!t){toast('টপিকের নাম লেখো');return false}
     const sub=SYL[TG.g][TG.si],pc=TG.ci.split('|').map(Number);
     D().targets.push({id:uid(),date:x.dt.value||TG.date||today(),g:TG.g,s:sub.n,ch:(sub.p.length>1?sub.p[pc[0]][0]+' – ':'')+sub.p[pc[0]][1][pc[1]],topic:t,done:false});
-    TG.t='';TG.date=x.dt.value||TG.date;toast('টার্গেট সেট হয়েছে ✓')},
-  nadd(x){const t=x.nt.value.trim();if(!t)return false;ed(c=>{c.notices.unshift({id:uid(),t:t,d:today()})});toast('নোটিশ প্রকাশিত')},
-  badd(x){const ln=x.ln.value.trim();if(!/^https?:\/\//i.test(ln)){toast('লিংক http:// বা https:// দিয়ে শুরু হতে হবে');return false}
-    ed(c=>{c.books.unshift({id:uid(),s:x.sj.value.trim(),ch:x.ch.value.trim(),ti:x.ti.value.trim(),ln:ln})});toast('বই যোগ হয়েছে')},
-  qadm(x){ed(c=>{c.questions.push(Qd(x.set.value.trim(),x.q.value.trim(),[0,1,2,3].map(i=>x['o'+i].value.trim()),+x.a.value))});toast('প্রশ্ন যোগ হয়েছে')}
+    TG.t='';TG.date=x.dt.value||TG.date;toast('টার্গেট সেট হয়েছে ✓')}
 };
 const CH={
   tgf(el){const k=el.dataset.k;if(k==='si'){TG.si=+el.value;TG.ci=''}else{TG[k]=el.value;if(k==='g'){TG.si=0;TG.ci=''}}},
-  ttick(el){const t=D().targets.find(x=>x.id===el.dataset.id);if(t)t.done=el.checked},
-  aen(el){ed(c=>{const id=el.dataset.id;c.enroll=c.enroll||{};c.enroll[id]=c.enroll[id]||{Offline:0,Online:0};c.enroll[id][el.dataset.m]=Math.max(0,parseInt(el.value)||0)})}
+  ttick(el){const t=D().targets.find(x=>x.id===el.dataset.id);if(t)t.done=el.checked}
 };
-
 /* ===== render ===== */
 function show(){
   const on=!!(DB.session&&U());
   $('#pAuth').classList.toggle('hide',on);$('#pMain').classList.toggle('hide',!on);$('#pNav').classList.toggle('hide',!on);$('#pOut').classList.toggle('hide',!on);
-  $('#pUser').textContent=on?(isAdmin()?'🛡 ':'👤 ')+U().name:'';
+  $('#pUser').textContent=on?'👤 '+U().name:'';
   if(!on)return;
-  if(tab==='adm'&&!isAdmin())tab='dash';
-  $('#pNav').innerHTML=(isAdmin()?TABS.concat([['adm','🛡 Admin Panel']]):TABS).map(t=>`<button type="button" class="px-tab ${t[0]===tab?'on':''}" data-a="tab" data-v="${t[0]}">${t[1]}</button>`).join('');
+  $('#pNav').innerHTML=TABS.map(t=>`<button type="button" class="px-tab ${t[0]===tab?'on':''}" data-a="tab" data-v="${t[0]}">${t[1]}</button>`).join('');
   $('#pMain').innerHTML=V[tab]();
+  if(window.PXL)PXL.paint();
 }
 function setMode(m){mode=m;document.querySelectorAll('#pAuth [data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('#aT').textContent=m==='in'?'লগইন করো':'নতুন অ্যাকাউন্ট খোলো';$('#aB').textContent=m==='in'?'লগইন':'অ্যাকাউন্ট খোলো';$('#aE').textContent='';$('#aP').autocomplete=m==='in'?'current-password':'new-password'}
 function openP(){$('#portal').classList.add('open');document.body.style.overflow='hidden';show()}
@@ -1080,12 +1260,6 @@ document.addEventListener('submit',async function(e){
     e.preventDefault();const nm=$('#aN').value.trim(),pw=$('#aP').value,k=nm.toLowerCase(),er=$('#aE');er.textContent='';
     if(nm.length<2){er.textContent='নাম কমপক্ষে ২ অক্ষরের হতে হবে।';return}
     if(pw.length<4){er.textContent='পাসওয়ার্ড কমপক্ষে ৪ অক্ষরের হতে হবে।';return}
-    if(k===ADMIN_NAME.toLowerCase()){
-      if(mode==='up'){er.textContent='এই নাম ব্যবহার করা যাবে না। অন্য নাম দাও।';return}
-      if(pw!==ADMIN_PASS){er.textContent='পাসওয়ার্ড ভুল হয়েছে।';return}
-      if(!DB.users[k]||!DB.users[k].admin)DB.users[k]={name:'Admin',admin:true,salt:'',hash:'',data:newData()};
-      DB.session=k;save();f.reset();tab='dash';TG=null;toast('Admin হিসেবে ঢুকেছ');show();return;
-    }
     try{
       if(mode==='up'){
         if(!storageOK()){er.textContent='এই ব্রাউজারে ডেটা সেভ হচ্ছে না। ফাইলটি সরাসরি Chrome/Safari-তে খোলো (প্রিভিউ বা অ্যাপের ভেতরে নয়)।';return}
