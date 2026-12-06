@@ -232,6 +232,22 @@ footer{padding:50px 0 30px;border-top:1px solid var(--line)}
 .px-tag.r{border-color:rgba(248,113,113,.45);color:#f87171;background:rgba(248,113,113,.08)}
 .px-done{opacity:.78}.px-ilabel{display:inline-flex;align-items:center;gap:6px;font-size:.88rem;color:var(--mute)}.px-ilabel input{width:90px}
 .px code{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.85em}
+.fc-tabs{display:inline-flex;gap:4px;padding:5px;border:1px solid var(--line);border-radius:12px;margin-bottom:30px;flex-wrap:wrap;background:var(--bg2)}
+.fc-tab{background:none;border:0;color:var(--mute);font:600 .93rem var(--body);padding:9px 18px;border-radius:8px;cursor:pointer;transition:.2s}.fc-tab:hover{color:#fff}.fc-tab.on{background:var(--cyan);color:#001418}
+.fc-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.fc-badge{font:700 .75rem var(--head);color:#001418;background:var(--em);padding:3px 10px;border-radius:99px}
+.fc-card h3{font-size:1.15rem;margin-bottom:6px;font-family:var(--body);font-weight:600}.fc-card p{color:var(--mute);font-size:.95rem;margin-bottom:14px}
+.fc-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}.fc-tags span{font-size:.78rem;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:1px 10px}
+.fc-card .btn{width:100%}
+.fc-sheet{max-width:560px;max-height:90vh;overflow-y:auto}
+.fc-sheet h4{font:600 1rem var(--body);color:var(--cyan);margin:18px 0 8px}
+.fc-sheet ul{list-style:none;display:grid;gap:7px}.fc-sheet li{padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);font-size:.97rem;word-break:break-word}
+.fc-q{font-weight:600;margin:14px 0 12px}.fc-opts{display:grid;gap:8px}
+.fc-opt{text-align:left;background:var(--bg);border:1px solid var(--line);color:#fff;font:400 .98rem var(--body);padding:11px 14px;border-radius:10px;cursor:pointer;transition:.2s}
+.fc-opt:hover:not(:disabled){border-color:var(--cyan)}.fc-opt.ok{border-color:var(--em);background:rgba(16,185,129,.12)}.fc-opt.no{border-color:#f87171;background:rgba(248,113,113,.1)}
+.fc-prog{color:var(--mute);font-size:.88rem}.fc-score{font:800 2.6rem var(--head);color:var(--cyan);margin:8px 0}
+.fc-act{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+@media(min-width:861px){.links{gap:20px;font-size:.92rem}}
 </style>
 </head>
 <body>
@@ -245,6 +261,7 @@ footer{padding:50px 0 30px;border-top:1px solid var(--line)}
       <a href="#courses">কোর্সসমূহ</a>
       <a href="#why">কেন PHYSIMAX</a>
       <a href="#schedule">ব্যাচ সময়সূচি</a>
+      <a href="#free">ফ্রি কনটেন্ট</a>
       <a href="#teachers">শিক্ষকবৃন্দ</a>
       <a href="#contact">যোগাযোগ</a>
       <a href="#" id="navPortal2">স্টুডেন্ট পোর্টাল</a>
@@ -341,6 +358,23 @@ footer{padding:50px 0 30px;border-top:1px solid var(--line)}
       <div class="stat"><strong data-n="15" data-s=" জন">0</strong><span>প্রতি ব্যাচে সর্বোচ্চ</span></div>
       <div class="stat"><strong data-n="100" data-s="%">0</strong><span>বেসিক ক্লিয়ারেন্স</span></div>
     </div>
+  </div>
+</section>
+
+<section id="free">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>ফ্রি কনটেন্ট</h2>
+      <p>ভর্তি ছাড়াই শেখো। সূত্র, কুইজ ও পড়ার টিপস সম্পূর্ণ ফ্রি।</p>
+    </div>
+    <div class="fc-tabs" role="tablist" aria-label="ফ্রি কনটেন্ট ফিল্টার">
+      <button class="fc-tab on" type="button" data-fc-f="all">সব</button>
+      <button class="fc-tab" type="button" data-fc-f="class">ফ্রি ক্লাস</button>
+      <button class="fc-tab" type="button" data-fc-f="sheet">ফ্রি নোট / সূত্র</button>
+      <button class="fc-tab" type="button" data-fc-f="quiz">ফ্রি কুইজ</button>
+      <button class="fc-tab" type="button" data-fc-f="tips">টিপস</button>
+    </div>
+    <div class="grid3" id="fcGrid"></div>
   </div>
 </section>
 
@@ -613,6 +647,106 @@ $$("[data-n]").forEach(el=>el.textContent=bn(el.dataset.n)+el.dataset.s);
 
 $("#yr").textContent=new Date().getFullYear();
 loadRemote();
+</script>
+<div class="modal" id="fcModal" role="dialog" aria-modal="true" aria-label="ফ্রি কনটেন্ট">
+  <div class="sheet fc-sheet">
+    <button class="x" id="fcX" type="button" aria-label="বন্ধ করো">×</button>
+    <div id="fcBody"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CAT={class:'ফ্রি ক্লাস',sheet:'ফ্রি নোট',quiz:'ফ্রি কুইজ',tips:'টিপস'};
+const BTN={text:'দেখো',quiz:'কুইজ দাও',link:'খোলো ↗',wa:'ফ্রি ক্লাস বুক করো'};
+
+/* ===== নতুন ফ্রি কনটেন্ট যোগ করতে নিচের তালিকায় একটি নতুন { ... } যোগ করো =====
+   cat  : "class" | "sheet" | "quiz" | "tips"   (কোন ট্যাবে দেখাবে)
+   kind : "text" → sections দেখায় | "quiz" → q থেকে কুইজ | "link" → link নতুন ট্যাবে খোলে | "wa" → WhatsApp মেসেজ
+   উদাহরণ (YouTube ফ্রি ক্লাস):
+   {cat:"class",kind:"link",title:"ফ্রি ক্লাস: বীজগণিত",desc:"...",tags:["Class 9","Math"],link:"https://youtube.com/..."},
+   উদাহরণ (Drive/PDF নোট):
+   {cat:"sheet",kind:"link",title:"অধ্যায় ১ নোট",desc:"...",tags:["SSC","Physics"],link:"https://drive.google.com/..."}, */
+const FREE=[
+ {cat:'class',kind:'wa',title:'ফ্রি ডেমো ক্লাস',desc:'আমাদের পড়ানোর পদ্ধতি নিজে দেখে তারপর সিদ্ধান্ত নাও। ক্লাস, বিষয় ও সময় জানিয়ে WhatsApp-এ মেসেজ করো।',tags:['Class 6–9','SSC','Offline / Online'],msg:'আসসালামু আলাইকুম, PHYSIMAX-এর ফ্রি ডেমো ক্লাসে যোগ দিতে চাই। ক্লাস: ... বিষয়: ...'},
+ {cat:'sheet',kind:'text',title:'বীজগণিতের গুরুত্বপূর্ণ সূত্র',desc:'বর্গ ও ঘনের সূত্র এক জায়গায়, দ্রুত রিভিশনের জন্য।',tags:['Class 7–SSC','Math'],
+  sections:[{h:'বর্গের সূত্র',items:['(a + b)² = a² + 2ab + b²','(a − b)² = a² − 2ab + b²','a² − b² = (a + b)(a − b)','(a + b)² + (a − b)² = 2(a² + b²)','(a + b)² − (a − b)² = 4ab']},
+            {h:'ঘনের সূত্র',items:['(a + b)³ = a³ + 3a²b + 3ab² + b³','(a − b)³ = a³ − 3a²b + 3ab² − b³','a³ + b³ = (a + b)(a² − ab + b²)','a³ − b³ = (a − b)(a² + ab + b²)']}]},
+ {cat:'sheet',kind:'text',title:'জ্যামিতি ও ত্রিকোণমিতি দ্রুত রিভিশন',desc:'পরীক্ষার আগে মনে রাখার মতো মূল সূত্র ও মান।',tags:['Class 9–SSC','Math'],
+  sections:[{h:'জ্যামিতি',items:['ত্রিভুজের তিন কোণের সমষ্টি = 180°','পিথাগোরাস: অতিভুজ² = লম্ব² + ভূমি²','ত্রিভুজের ক্ষেত্রফল = ½ × ভূমি × উচ্চতা','বৃত্তের পরিধি = 2πr, ক্ষেত্রফল = πr²']},
+            {h:'ত্রিকোণমিতি',items:['sin²θ + cos²θ = 1','1 + tan²θ = sec²θ','1 + cot²θ = cosec²θ','sin 30° = 1/2, cos 30° = √3/2, tan 45° = 1']}]},
+ {cat:'sheet',kind:'text',title:'পদার্থবিজ্ঞান: গতি, বল ও শক্তি',desc:'গতির সমীকরণ ও গুরুত্বপূর্ণ সূত্র একসাথে।',tags:['Class 9–SSC','Physics'],
+  sections:[{h:'গতির সমীকরণ',items:['v = u + at','s = ut + ½at²','v² = u² + 2as']},
+            {h:'বল, কাজ ও শক্তি',items:['F = ma','W = F × s × cosθ','P = W / t','গতিশক্তি = ½mv²','স্থিতিশক্তি = mgh','ওহমের সূত্র: V = IR']}]},
+ {cat:'quiz',kind:'quiz',title:'ফ্রি মিনি কুইজ: গণিত ও বিজ্ঞান',desc:'৬টি প্রশ্ন, সঙ্গে সঙ্গে উত্তর ও স্কোর দেখো।',tags:['Class 8–SSC','৬টি MCQ'],
+  q:[{q:'(a + b)² এর বিস্তৃতি কোনটি?',o:['a² + b²','a² + 2ab + b²','a² − 2ab + b²','2a + 2b'],a:1},
+     {q:'কোনো সমকোণী ত্রিভুজের লম্ব 3 ও ভূমি 4 হলে অতিভুজ কত?',o:['5','6','7','12'],a:0},
+     {q:'sin 30° এর মান কত?',o:['1','√3/2','1/2','0'],a:2},
+     {q:'বলের SI একক কোনটি?',o:['জুল','ওয়াট','নিউটন','প্যাসকেল'],a:2},
+     {q:'পানির রাসায়নিক সংকেত কোনটি?',o:['CO₂','H₂O','O₂','NaCl'],a:1},
+     {q:'নিউটনের প্রথম গতিসূত্র কোন ধর্মের কথা বলে?',o:['জড়তা','ত্বরণ','ঘর্ষণ','চাপ'],a:0}]},
+ {cat:'tips',kind:'text',title:'পড়াশোনার ৫টি কার্যকর টিপস',desc:'কম সময়ে বেশি মনে রাখার সহজ কৌশল।',tags:['সব ক্লাস'],
+  sections:[{h:'যা যা করবে',items:['২৫ মিনিট পড়ো, ৫ মিনিট বিরতি নাও (পমোডোরো)।','পড়ার পর বই বন্ধ করে নিজে লিখে বা বলে মনে করার চেষ্টা করো।','ভুল করা অঙ্কগুলো আলাদা খাতায় লিখে সপ্তাহে একবার আবার করো।','মুখস্থের আগে কনসেপ্ট বুঝে নাও, তারপর অনুশীলন করো।','প্রতি সপ্তাহে একটি সেলফ-টেস্ট দাও এবং দুর্বল অধ্যায় চিহ্নিত করো।']}]}
+];
+
+const grid=$('#fcGrid');
+function render(f){
+  grid.innerHTML=FREE.map((c,i)=>(f==='all'||c.cat===f)?`<div class="card fc-card">
+    <div class="fc-top"><span class="fc-badge">ফ্রি</span><span class="lvl" style="margin:0">${esc(CAT[c.cat]||'')}</span></div>
+    <h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p>
+    <div class="fc-tags">${(c.tags||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+    <button class="btn" type="button" data-fc="${i}">${BTN[c.kind]||'দেখো'}</button></div>`:'').join('');
+}
+document.querySelectorAll('[data-fc-f]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-fc-f]').forEach(x=>x.classList.remove('on'));b.classList.add('on');render(b.dataset.fcF);
+}));
+
+/* modal */
+const modal=$('#fcModal'),body=$('#fcBody');let last=null;
+function open(){last=document.activeElement;modal.classList.add('open');document.body.style.overflow='hidden';const x=$('#fcX');x&&x.focus()}
+function close(){modal.classList.remove('open');document.body.style.overflow='';last&&last.focus&&last.focus()}
+$('#fcX').addEventListener('click',close);
+modal.addEventListener('click',e=>{if(e.target===modal)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close()});
+
+function showText(c){
+  body.innerHTML=`<span class="fc-badge">ফ্রি</span><h3 style="margin:10px 0 4px;font-family:var(--head);font-size:1.4rem">${esc(c.title)}</h3><p style="color:var(--mute)">${esc(c.desc)}</p>`+
+   c.sections.map(s=>`<h4>${esc(s.h)}</h4><ul>${s.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')+
+   `<div class="fc-act"><a class="btn primary" href="#contact" id="fcCta">ফ্রি ক্লাসের জন্য যোগাযোগ</a></div>`;
+  $('#fcCta').addEventListener('click',close);open();
+}
+function showQuiz(c){
+  let i=0,score=0;
+  function q(){
+    if(i>=c.q.length){
+      const p=Math.round(score/c.q.length*100);
+      body.innerHTML=`<span class="fc-badge">ফলাফল</span><div class="fc-score">${score}/${c.q.length}</div><p style="color:var(--mute)">নির্ভুলতা ${p}%. ${p>=80?'চমৎকার! এবার আরও কঠিন অনুশীলন করো।':p>=50?'ভালো চেষ্টা। দুর্বল অংশ আবার ঝালাই করো।':'বেসিক আবার দেখে নিয়ে পুনরায় চেষ্টা করো।'}</p>
+       <div class="fc-act"><button class="btn primary" type="button" id="fcAgain">আবার দাও</button><a class="btn" href="#contact" id="fcCta2">ফ্রি ক্লাসের জন্য যোগাযোগ</a></div>`;
+      $('#fcAgain').addEventListener('click',()=>{i=0;score=0;q()});$('#fcCta2').addEventListener('click',close);return;
+    }
+    const it=c.q[i];
+    body.innerHTML=`<span class="fc-prog">প্রশ্ন ${i+1} / ${c.q.length}</span><p class="fc-q">${esc(it.q)}</p><div class="fc-opts">${it.o.map((o,j)=>`<button class="fc-opt" type="button" data-j="${j}">${esc(o)}</button>`).join('')}</div><div class="fc-act" id="fcNext"></div>`;
+    body.querySelectorAll('.fc-opt').forEach(b=>b.addEventListener('click',()=>{
+      const j=+b.dataset.j;body.querySelectorAll('.fc-opt').forEach(x=>x.disabled=true);
+      body.querySelectorAll('.fc-opt')[it.a].classList.add('ok');if(j===it.a)score++;else b.classList.add('no');
+      $('#fcNext').innerHTML=`<button class="btn primary" type="button" id="fcN">${i+1<c.q.length?'পরের প্রশ্ন →':'ফলাফল দেখো'}</button>`;
+      $('#fcN').addEventListener('click',()=>{i++;q()});$('#fcN').focus();
+    }));
+  }
+  q();open();
+}
+grid.addEventListener('click',e=>{
+  const b=e.target.closest('[data-fc]');if(!b)return;const c=FREE[+b.dataset.fc];
+  if(c.kind==='text')showText(c);
+  else if(c.kind==='quiz')showQuiz(c);
+  else if(c.kind==='link'){if(/^https?:\/\//i.test(c.link||''))window.open(c.link,'_blank','noopener,noreferrer')}
+  else if(c.kind==='wa'){if(typeof wa==='function')window.open(wa(c.msg||''),'_blank','noopener,noreferrer')}
+});
+render('all');
+})();
 </script>
 <div class="px" id="portal" role="dialog" aria-modal="true" aria-label="PHYSIMAX Student Portal">
   <div class="px-top">
